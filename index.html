@@ -168,6 +168,13 @@ select option{background:#14241A;color:var(--ink)}
 .f[hidden]{display:none}.req-note{margin:0 0 12px;color:var(--ink-2)}.f-hint{margin:10px 0 0;color:var(--amber,var(--gold));text-align:center;min-height:1.3em}
 #f-submit.incomplete{opacity:.55;filter:saturate(.6)}.blks-top{margin-bottom:6px}.blks-mid{margin-block:6px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cb{position:relative}.cb input{padding-inline-end:44px}.cb input:disabled{opacity:.55;cursor:not-allowed}
+.cb-t{position:absolute;inset-inline-end:4px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;color:var(--ink-2);font-size:16px;cursor:pointer;border-radius:10px}
+.cb-l{position:absolute;z-index:30;inset-inline:0;top:calc(100% + 6px);max-height:280px;overflow-y:auto;margin:0;padding:6px;list-style:none;background:#14241A;border:1px solid var(--field-line);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.45);overscroll-behavior:contain}
+.cb-l li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border-radius:9px;cursor:pointer;color:var(--ink);min-height:44px}
+.cb-l li small{color:var(--ink-3);font-size:12px;direction:ltr}
+.cb-l li:hover,.cb-l li.on{background:rgba(240,196,106,.16)}.cb-l li.cb-none{cursor:default;color:var(--ink-3)}
+.sh-p{display:block;color:var(--gold);font-weight:600;font-size:13px;white-space:nowrap}.seg label[hidden]{display:none}
 .seg label{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;border:1px solid var(--field-line);background:var(--field);cursor:pointer;color:var(--ink);transition:border-color .25s,background .25s}
 .seg input{width:auto;min-height:0;accent-color:var(--gold)}
 .seg label:has(input:checked){border-color:var(--gold);background:rgba(240,196,106,.16)}
@@ -396,7 +403,7 @@ fieldset.fs{border:0;padding:0;margin:0;min-width:0}fieldset.fs legend{padding:0
 <script>/* يبدأ تحميل المنتجات والإعدادات فورًا دون انتظار three.js. يجب أن يطابق الرابط ثابت API_URL أدناه */
 window.__API='https://script.google.com/macros/s/AKfycbwPCEJsMBt_wf7aPvWNv7_NB6WM_sfd73gtz9FgcHeTExTQ6otRp4EM1oGhPb_bLq29xA/exec';
 /* نسخة احتياطية من الكتالوج تُعرض فورًا لأول زائر، ثم تُستبدل تلقائيًا بالبيانات الحية من Google Sheets */
-window.__CAT0={"ok":true,"count":4,"content":{"texts":{},"hidden":{}},"theme":{},"settings":{"storeName":"ترياق","phone":"","whatsapp":"","upsell":true},"delivery":{"freeOver":8000,"rates":{"n_home":600,"n_desk":400,"s_home":900,"s_desk":700}},"pixel":{"id":"","events":{"PageView":true,"ViewContent":true,"InitiateCheckout":true,"Purchase":true}},"products":[{"id":"nigella","name":"زيت الحبة السوداء","meta":"عصرة باردة · 250 مل","price":2200,"old":2600,"tag":"الأكثر طلبًا","c":"#2a2118","shape":"bottle","stock":99999,"visible":true,"desc":"زيت حبة سوداء بالعصر البارد، مكمّل غذائي طبيعي بلا إضافات ولا مواد حافظة.","features":["عصر بارد","عبوة زجاجية داكنة 250 مل","بدون إضافات","تاريخ الصلاحية مكتوب على العبوة","جيدة في فترة الزكام"],"img":"https://lh3.googleusercontent.com/d/10QKhar2qWJfj7P6R6JeK_t5xlXEcF0Tw","imgs":["https://lh3.googleusercontent.com/d/10QKhar2qWJfj7P6R6JeK_t5xlXEcF0Tw","https://lh3.googleusercontent.com/d/1vCQN_3wXGlDtTSqZwN7d2vYMbPtB4olp","https://lh3.googleusercontent.com/d/12K6kSDLuRgB4CTUGSl6yhYP1sMq00fOT"],"blocks":[{"t":"img","w":100,"a":"c","v":"https://lh3.googleusercontent.com/d/1G0LYeZanRZSgtjY8__dIIYGV0xDkUNvc","h":0},{"t":"btn","w":100,"a":"c","v":"اطلب الآن","fs":38,"u":"@order"},{"t":"faq","w":50,"a":"r","v":"أسئلة شائعة","k":"card","items":[{"q":"هل الدفع عند الاستلام؟","a":"نعم، تدفع المبلغ للمندوب عند استلام طلبك."},{"q":"كيف تتأكدون من طلبي؟","a":"نتصل بك هاتفيًا لتأكيد الطلب قبل شحنه."},{"q":"هل المنتج طبيعي؟","a":"مية مية"}]},{"t":"faq","w":50,"a":"r","v":"","k":"card","items":[{"q":"هل الدفع عند الاستلام؟","a":"نعم، تدفع المبلغ للمندوب عند استلام طلبك."},{"q":"كيف تتأكدون من طلبي؟","a":"نتصل بك هاتفيًا لتأكيد الطلب قبل شحنه."},{"q":"هل الدفع عند الاستلام؟","a":"نعم، تدفع المبلغ للمندوب عند استلام طلبك."}]},{"t":"box","w":100,"a":"r","k":"info","v":"نتصل بك لتأكيد الطلب","s":"يتصل بك فريقنا لتأكيد طلبك قبل الشحن.","ic":"📞","st":"plain"},{"t":"box","w":100,"a":"r","k":"info","v":"توصيل إلى 58 ولاية","s":"إلى باب منزلك أو إلى مكتب شركة التوصيل.","ic":"🚚","st":"gold"},{"t":"box","w":100,"a":"r","k":"info","v":"الدفع عند الاستلام","s":"لا تدفع شيئًا قبل أن يصلك طلبك.","ic":"💵","st":"green"}],"offer":{"off":true,"tiers":[],"fs":0,"end":""},"i":0},{"id":"sidr","name":"عسل السدر","meta":"عسل طبيعي · 500 غ","price":6500,"old":0,"tag":"","c":"#a9690f","shape":"jar","stock":99999,"visible":true,"desc":"عسل سدر طبيعي من مناحل محلية، يُعبّأ في جرة زجاجية محكمة الإغلاق.","features":["عسل طبيعي","جرة 500 غ","من مناحل محلية"],"img":"","imgs":[],"blocks":[],"offer":{"off":false,"tiers":[{"q":2,"p":10}],"fs":0,"end":""},"i":1},{"id":"olive","name":"زيت زيتون بكر ممتاز","meta":"من معصرة محلية · 1 لتر","price":1800,"old":0,"tag":"","c":"#5d6b1d","shape":"bottle","stock":99999,"visible":true,"desc":"زيت زيتون بكر ممتاز من معصرة محلية، مناسب للطبخ والتتبيل.","features":["بكر ممتاز","من معصرة محلية","عبوة 1 لتر"],"img":"","imgs":[],"blocks":[],"offer":{"off":false,"tiers":[{"q":2,"p":10}],"fs":0,"end":""},"i":2},{"id":"honeynig","name":"عسل بالحبة السوداء","meta":"خلطة جاهزة · 350 غ","price":3200,"old":0,"tag":"","c":"#6b3d12","shape":"jar","stock":99999,"visible":true,"desc":"خلطة جاهزة من العسل الطبيعي والحبة السوداء المطحونة.","features":["خلطة جاهزة","جرة 350 غ","بدون سكر مضاف"],"img":"","imgs":[],"blocks":[],"offer":{"off":false,"tiers":[{"q":2,"p":10}],"fs":0,"end":""},"i":3}]};try{window.__catP=fetch(window.__API+'?action=catalog').then(function(r){return r.json()}).catch(function(){return null})}catch(e){}
+window.__CAT0={"ok":true,"count":4,"content":{"texts":{},"hidden":{}},"theme":{},"settings":{"storeName":"ترياق","phone":"","whatsapp":"","upsell":true},"delivery":{"freeOver":8000,"rates":{"n_home":600,"n_desk":400,"s_home":900,"s_desk":700},"r":{"1":[1450,970],"2":[800,570],"3":[950,670],"4":[850,570],"5":[850,570],"6":[800,570],"7":[950,620],"8":[1000,720],"9":[800,570],"10":[800,570],"11":[1650,1170],"12":[900,570],"13":[850,570],"14":[650,570],"15":[800,570],"16":[600,520],"17":[950,620],"18":[800,570],"19":[800,570],"20":[500,420],"21":[800,570],"22":[600,570],"23":[800,570],"24":[800,570],"25":[800,570],"26":[800,570],"27":[800,570],"28":[850,620],"29":[600,570],"30":[1000,720],"31":[800,570],"32":[1400,720],"33":[0,0],"34":[800,570],"35":[800,570],"36":[850,570],"37":[0,0],"38":[850,570],"39":[950,720],"40":[800,570],"41":[800,570],"42":[800,570],"43":[800,570],"44":[800,570],"45":[800,670],"46":[800,570],"47":[950,670],"48":[800,570],"49":[1550,0],"50":[0,0],"51":[1000,620],"52":[1300,970],"53":[1700,0],"54":[1700,0],"55":[950,620],"56":[0,0],"57":[1000,0],"58":[1000,0]},"promo":{"cut":{"on":false,"amt":0},"qty":{"on":false,"q":2},"over":{"on":true,"amt":8000}},"carrier":"ZR Express"},"pixel":{"id":"","events":{"PageView":true,"ViewContent":true,"InitiateCheckout":true,"Purchase":true}},"products":[{"id":"nigella","name":"زيت الحبة السوداء","meta":"عصرة باردة · 250 مل","price":2200,"old":2600,"tag":"الأكثر طلبًا","c":"#2a2118","shape":"bottle","stock":99999,"visible":true,"desc":"زيت حبة سوداء بالعصر البارد، مكمّل غذائي طبيعي بلا إضافات ولا مواد حافظة.","features":["عصر بارد","عبوة زجاجية داكنة 250 مل","بدون إضافات","تاريخ الصلاحية مكتوب على العبوة","جيدة في فترة الزكام"],"img":"https://lh3.googleusercontent.com/d/10QKhar2qWJfj7P6R6JeK_t5xlXEcF0Tw","imgs":["https://lh3.googleusercontent.com/d/10QKhar2qWJfj7P6R6JeK_t5xlXEcF0Tw","https://lh3.googleusercontent.com/d/1vCQN_3wXGlDtTSqZwN7d2vYMbPtB4olp","https://lh3.googleusercontent.com/d/12K6kSDLuRgB4CTUGSl6yhYP1sMq00fOT"],"blocks":[{"t":"img","w":100,"a":"c","v":"https://lh3.googleusercontent.com/d/1G0LYeZanRZSgtjY8__dIIYGV0xDkUNvc","h":0},{"t":"btn","w":100,"a":"c","v":"اطلب الآن","fs":38,"u":"@order"},{"t":"faq","w":50,"a":"r","v":"أسئلة شائعة","k":"card","items":[{"q":"هل الدفع عند الاستلام؟","a":"نعم، تدفع المبلغ للمندوب عند استلام طلبك."},{"q":"كيف تتأكدون من طلبي؟","a":"نتصل بك هاتفيًا لتأكيد الطلب قبل شحنه."},{"q":"هل المنتج طبيعي؟","a":"مية مية"}]},{"t":"faq","w":50,"a":"r","v":"","k":"card","items":[{"q":"هل الدفع عند الاستلام؟","a":"نعم، تدفع المبلغ للمندوب عند استلام طلبك."},{"q":"كيف تتأكدون من طلبي؟","a":"نتصل بك هاتفيًا لتأكيد الطلب قبل شحنه."},{"q":"هل الدفع عند الاستلام؟","a":"نعم، تدفع المبلغ للمندوب عند استلام طلبك."}]},{"t":"box","w":100,"a":"r","k":"info","v":"نتصل بك لتأكيد الطلب","s":"يتصل بك فريقنا لتأكيد طلبك قبل الشحن.","ic":"📞","st":"plain"},{"t":"box","w":100,"a":"r","k":"info","v":"توصيل إلى 58 ولاية","s":"إلى باب منزلك أو إلى مكتب شركة التوصيل.","ic":"🚚","st":"gold"},{"t":"box","w":100,"a":"r","k":"info","v":"الدفع عند الاستلام","s":"لا تدفع شيئًا قبل أن يصلك طلبك.","ic":"💵","st":"green"}],"offer":{"off":true,"tiers":[],"fs":0,"end":""},"i":0},{"id":"sidr","name":"عسل السدر","meta":"عسل طبيعي · 500 غ","price":6500,"old":0,"tag":"","c":"#a9690f","shape":"jar","stock":99999,"visible":true,"desc":"عسل سدر طبيعي من مناحل محلية، يُعبّأ في جرة زجاجية محكمة الإغلاق.","features":["عسل طبيعي","جرة 500 غ","من مناحل محلية"],"img":"","imgs":[],"blocks":[],"offer":{"off":false,"tiers":[{"q":2,"p":10}],"fs":0,"end":""},"i":1},{"id":"olive","name":"زيت زيتون بكر ممتاز","meta":"من معصرة محلية · 1 لتر","price":1800,"old":0,"tag":"","c":"#5d6b1d","shape":"bottle","stock":99999,"visible":true,"desc":"زيت زيتون بكر ممتاز من معصرة محلية، مناسب للطبخ والتتبيل.","features":["بكر ممتاز","من معصرة محلية","عبوة 1 لتر"],"img":"","imgs":[],"blocks":[],"offer":{"off":false,"tiers":[{"q":2,"p":10}],"fs":0,"end":""},"i":2},{"id":"honeynig","name":"عسل بالحبة السوداء","meta":"خلطة جاهزة · 350 غ","price":3200,"old":0,"tag":"","c":"#6b3d12","shape":"jar","stock":99999,"visible":true,"desc":"خلطة جاهزة من العسل الطبيعي والحبة السوداء المطحونة.","features":["خلطة جاهزة","جرة 350 غ","بدون سكر مضاف"],"img":"","imgs":[],"blocks":[],"offer":{"off":false,"tiers":[{"q":2,"p":10}],"fs":0,"end":""},"i":3}]};try{window.__catP=fetch(window.__API+'?action=catalog').then(function(r){return r.json()}).catch(function(){return null})}catch(e){}
 </script>
 <script>
 (function(){
@@ -410,8 +417,22 @@ window.__CAT0={"ok":true,"count":4,"content":{"texts":{},"hidden":{}},"theme":{}
   var loader=$('loader');
 
   /* ================= CONSTANTS & HELPERS ================= */
-  var WIL="أدرار,الشلف,الأغواط,أم البواقي,باتنة,بجاية,بسكرة,بشار,البليدة,البويرة,تمنراست,تبسة,تلمسان,تيارت,تيزي وزو,الجزائر,الجلفة,جيجل,سطيف,سعيدة,سكيكدة,سيدي بلعباس,عنابة,قالمة,قسنطينة,المدية,مستغانم,المسيلة,معسكر,ورقلة,وهران,البيض,إليزي,برج بوعريريج,بومرداس,الطارف,تندوف,تيسمسيلت,الوادي,خنشلة,سوق أهراس,تيبازة,ميلة,عين الدفلى,النعامة,عين تموشنت,غرداية,غليزان,تيميمون,برج باجي مختار,أولاد جلال,بني عباس,عين صالح,عين قزام,تقرت,جانت,المغير,المنيعة".split(",");
-  var SOUTH={1:1,8:1,11:1,30:1,33:1,37:1,39:1,45:1,47:1,49:1,50:1,51:1,52:1,53:1,54:1,55:1,56:1,57:1,58:1};
+/* ===== التوصيل (نفس المنطق في المتجر ولوحة الإدارة والخادم) =====
+   DZW: 69 ولاية [عربي، فرنسي] من github.com/alaeddine3006/Algeria-Cities (MIT).
+   DZP: الولايات الجديدة 59-69 تأخذ رقم ولايتها الأم عند شركة التوصيل (مثل بوسعادة 68 ← المسيلة 28).
+   أسعار الشركة: {رقم الولاية: [المنزل، المكتب]}، و0 = لا توصيل فتُخفى الولاية أو المكتب. */
+var DZS={1:1,8:1,11:1,30:1,33:1,37:1,39:1,45:1,47:1,49:1,50:1,51:1,52:1,53:1,54:1,55:1,56:1,57:1,58:1};
+var DZW=[["أدرار","Adrar"],["الشلف","Chlef"],["الأغواط","Laghouat"],["أم البواقي","Oum El Bouaghi"],["باتنة","Batna"],["بجاية","Béjaïa"],["بسكرة","Biskra"],["بشار","Béchar"],["البليدة","Blida"],["البويرة","Bouira"],["تمنراست","Tamanrasset"],["تبسة","Tébessa"],["تلمسان","Tlemcen"],["تيارت","Tiaret"],["تيزي وزو","Tizi Ouzou"],["الجزائر","Alger"],["الجلفة","Djelfa"],["جيجل","Jijel"],["سطيف","Sétif"],["سعيدة","Saïda"],["سكيكدة","Skikda"],["سيدي بلعباس","Sidi Bel Abbès"],["عنابة","Annaba"],["قالمة","Guelma"],["قسنطينة","Constantine"],["المدية","Médéa"],["مستغانم","Mostaganem"],["المسيلة","M'Sila"],["معسكر","Mascara"],["ورقلة","Ouargla"],["وهران","Oran"],["البيض","El Bayadh"],["إليزي","Illizi"],["برج بوعريريج","Bordj Bou Arreridj"],["بومرداس","Boumerdès"],["الطارف","El Tarf"],["تندوف","Tindouf"],["تيسمسيلت","Tissemsilt"],["الوادي","El Oued"],["خنشلة","Khenchela"],["سوق أهراس","Souk Ahras"],["تيبازة","Tipaza"],["ميلة","Mila"],["عين الدفلى","Aïn Defla"],["النعامة","Naâma"],["عين تموشنت","Aïn Témouchent"],["غرداية","Ghardaïa"],["غليزان","Relizane"],["تيميمون","Timimoun"],["برج باجي مختار","Bordj Badji Mokhtar"],["أولاد جلال","Ouled Djellal"],["بني عباس","Béni Abbès"],["عين صالح","Ain Salah"],["عين قزام","Ain Guezzam"],["تقرت","Touggourt"],["جانت","Djanet"],["المغير","El Meghaier"],["المنيعة","El Menia"],["أفلو","Aflou"],["بريكة","Barika"],["القنطرة","El Kantara"],["بئر العاتر","Bir El Ater"],["العريشة","El Aricha"],["قصر الشلالة","Ksar Chellala"],["عين وسارة","Ain Oussera"],["مسعد","Messaad"],["قصر البخاري","Ksar El Boukhari"],["بوسعادة","Boussaâda"],["الأبيض سيدي الشيخ","El Abiodh Sidi Cheikh"]];
+var DZP={59:3,60:5,61:7,62:12,63:13,64:14,65:17,66:17,67:26,68:28,69:32};
+var ZR_R={1:[1450,970],2:[800,570],3:[950,670],4:[850,570],5:[850,570],6:[800,570],7:[950,620],8:[1000,720],9:[800,570],10:[800,570],11:[1650,1170],12:[900,570],13:[850,570],14:[650,570],15:[800,570],16:[600,520],17:[950,620],18:[800,570],19:[800,570],20:[500,420],21:[800,570],22:[600,570],23:[800,570],24:[800,570],25:[800,570],26:[800,570],27:[800,570],28:[850,620],29:[600,570],30:[1000,720],31:[800,570],32:[1400,720],33:[0,0],34:[800,570],35:[800,570],36:[850,570],37:[0,0],38:[850,570],39:[950,720],40:[800,570],41:[800,570],42:[800,570],43:[800,570],44:[800,570],45:[800,670],46:[800,570],47:[950,670],48:[800,570],49:[1550,0],50:[0,0],51:[1000,620],52:[1300,970],53:[1700,0],54:[1700,0],55:[950,620],56:[0,0],57:[1000,0],58:[1000,0]};
+function dzCw(w){w=+w||0;return w>58?(DZP[w]||0):(w>=1?w:0)}
+function dlRates(dl){if(!dl)return null;if(dl.r&&typeof dl.r==='object')return dl.r;var cs=dl.companies;if(cs&&cs.length){for(var i=0;i<cs.length;i++)if(cs[i]&&cs[i].id===dl.active)return cs[i].r||{};return cs[0].r||{}}return null}
+function dlHas(r){if(!r)return false;for(var k in r)if(Object.prototype.hasOwnProperty.call(r,k))return true;return false}
+function dlBase(dl,wil,ship){var cw=dzCw(wil);if(!cw||!dl)return 0;var r=dlRates(dl);if(dlHas(r)){var pr=r[cw]||r[String(cw)];return pr?(+(ship==='desk'?pr[1]:pr[0])||0):0}var rt=dl.rates||{};return +rt[(DZS[cw]?'s':'n')+'_'+(ship==='desk'?'desk':'home')]||0}
+function dlWilOk(dl,wil){return dlBase(dl,wil,'home')>0||dlBase(dl,wil,'desk')>0}
+function dlPromo(dl){var p=dl&&dl.promo;if(p&&typeof p==='object')return {cut:p.cut||{on:false,amt:0},qty:p.qty||{on:false,q:2},over:p.over||{on:false,amt:0}};var fo=dl?dl.freeOver:'';var on=fo!==''&&fo!==null&&fo!==undefined&&isFinite(+fo);return {cut:{on:false,amt:0},qty:{on:false,q:2},over:{on:on,amt:on?+fo:0}}}
+function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)return {ok:false,base:0,fee:0,free:false};var pm=dlPromo(dl),fee=base;if(pm.cut.on&&+pm.cut.amt>0)fee=Math.max(0,base-(+pm.cut.amt));if(fs||(pm.qty.on&&qty>=(+pm.qty.q||2))||(pm.over.on&&net>=(+pm.over.amt||0)))fee=0;return {ok:true,base:base,fee:fee,free:fee===0}}
+  var WIL=DZW.map(function(x){return x[0]}),SOUTH=DZS;
   var num=function(n){return String(Math.round(n))};
   var fmt=function(n){return num(n)+' دج'};
   function digits(s){return String(s||'').replace(/\D/g,'')}
@@ -446,10 +467,38 @@ window.__CAT0={"ok":true,"count":4,"content":{"texts":{},"hidden":{}},"theme":{}
     return o.fs?'اطلب '+qn(o.fs)+' أو أكثر واحصل على توصيل مجاني':'';
   }
   /* price, quantity discount from the product offer, free delivery over a threshold */
+  /* السعر، خصم الكمية من عرض المنتج، وسعر التوصيل حسب الشركة المفعّلة وعروض التوصيل (dlFee) */
   function calcWith(dl,p,qty,wil,type){
-    var sub=p.price*qty,oc=offerCalc(p,qty,sub),disc=oc.disc,net=sub-disc,fee=null,free=false;
-    if(wil){fee=dl.rates[(SOUTH[wil]?'s':'n')+'_'+type];if(net>=dl.freeOver||oc.fs){fee=0;free=true}}
-    return {sub:sub,disc:disc,net:net,fee:fee,free:free,fs:oc.fs,total:net+(fee||0)};
+    var sub=p.price*qty,oc=offerCalc(p,qty,sub),disc=oc.disc,net=sub-disc,fee=null,free=false,base=0,na=false;
+    if(wil){var f=dlFee(dl,wil,type,qty,net,oc.fs);if(f.ok){fee=f.fee;free=f.free;base=f.base}else na=true}
+    return {sub:sub,disc:disc,net:net,fee:fee,free:free,fs:oc.fs,base:base,na:na,total:net+(fee||0)};
+  }
+  /* البلديات (1541) في ملف dz.json بجانب الصفحة: يُحمَّل عند فتح صفحة منتج فقط. إن تعذّر تحميله تصبح البلدية خانة كتابة عادية */
+  var DZ=null,DZF=false,dzP=null;
+  function loadDZ(){if(DZ)return Promise.resolve(DZ);if(!dzP)dzP=fetch('dz.json?v=1').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||!j.c)throw 0;DZ=j;return j}).catch(function(){DZF=true;return null});return dzP}
+  function nz(s){s=String(s||'').toLowerCase();try{s=s.normalize('NFD')}catch(e){}return s.replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/['’`\-_.]/g,' ').replace(/\s+/g,' ').trim()}
+  /* خانة بحث مع قائمة: يكتب الزبون أول الحروف (عربي أو فرنسي أو رقم الولاية) أو يفتح القائمة كاملة ويختار */
+  function combo(inp,lst,src,pick){
+    var tg=inp.parentNode.querySelector('.cb-t'),items=[],act=-1,open=false;
+    function rank(q){var all=src();if(!q)return all;var a=[],b=[];all.forEach(function(it){var ws2=it.k.split(' ');if(it.k.indexOf(q)===0||ws2.some(function(w){return w.indexOf(q)===0}))a.push(it);else if(it.k.indexOf(q)>=0)b.push(it)});return a.concat(b)}
+    function show(v){open=v;lst.hidden=!v;inp.setAttribute('aria-expanded',v?'true':'false');if(!v)inp.removeAttribute('aria-activedescendant')}
+    function draw(q){
+      if(inp.disabled)return;var all=src();if(!all.length){show(false);return}
+      items=rank(nz(q)).slice(0,120);lst.innerHTML='';act=-1;
+      if(!items.length)lst.appendChild(h('li','cb-none','لا توجد نتيجة بهذا الاسم'));
+      items.forEach(function(it,k){var li=h('li');li.setAttribute('role','option');li.id=lst.id+'-'+k;li.appendChild(h('span',null,it.t));if(it.s)li.appendChild(h('small',null,it.s));li.addEventListener('mousedown',function(e){e.preventDefault()});li.addEventListener('click',function(){choose(k)});lst.appendChild(li)});
+      show(true);lst.scrollTop=0;
+    }
+    function choose(k){var it=items[k];if(!it)return;inp.value=it.t;inp.dataset.pv=it.t;show(false);pick(it)}
+    function mark(k){var ch=lst.querySelectorAll('li[role=option]');for(var j=0;j<ch.length;j++)ch[j].classList.remove('on');if(ch[k]){ch[k].classList.add('on');try{ch[k].scrollIntoView({block:'nearest'})}catch(e){}inp.setAttribute('aria-activedescendant',ch[k].id)}act=k}
+    function auto(){var q=nz(inp.value);if(!q||inp.dataset.pv===inp.value)return;var r=rank(q),ex=r.filter(function(it){return nz(it.n)===q||nz(it.s)===q||nz(it.t)===q});if(ex.length===1||r.length===1){items=ex.length===1?ex:r;choose(0)}}
+    inp.addEventListener('input',function(){if(inp.dataset.pv){inp.dataset.pv='';pick(null)}draw(inp.value)});
+    inp.addEventListener('focus',function(){draw(inp.dataset.pv&&inp.dataset.pv===inp.value?'':inp.value)});
+    inp.addEventListener('click',function(){if(!open)draw(inp.dataset.pv&&inp.dataset.pv===inp.value?'':inp.value)});
+    inp.addEventListener('keydown',function(e){if(!open)return;if(e.key==='ArrowDown'){e.preventDefault();mark(Math.min(items.length-1,act+1))}else if(e.key==='ArrowUp'){e.preventDefault();mark(Math.max(0,act-1))}else if(e.key==='Enter'){if(act>=0||items.length===1){e.preventDefault();choose(act>=0?act:0)}}else if(e.key==='Escape'){show(false)}});
+    inp.addEventListener('blur',function(){setTimeout(function(){if(document.activeElement===inp)return;show(false);auto()},180)});
+    if(tg)tg.addEventListener('click',function(){if(inp.disabled)return;if(open)show(false);else{inp.focus();draw('')}});
+    return {set:function(it){inp.value=it?it.t:'';inp.dataset.pv=it?it.t:''},find:function(t){var q=nz(t);if(!q)return null;var r=src().filter(function(it){return nz(it.t)===q||nz(it.n)===q||nz(it.s)===q||String(it.v)===String(t)});return r[0]||null},close:function(){show(false)},redraw:function(){if(open)draw(inp.value)}};
   }
 
   var API_URL='https://script.google.com/macros/s/AKfycbwPCEJsMBt_wf7aPvWNv7_NB6WM_sfd73gtz9FgcHeTExTQ6otRp4EM1oGhPb_bLq29xA/exec',LIVE=!!API_URL;/* رابط Apps Script بعد النشر (الخطوة 3) */
@@ -594,7 +643,7 @@ window.__CAT0={"ok":true,"count":4,"content":{"texts":{},"hidden":{}},"theme":{}
   /* عند تغيّر السعر: نجلب الكتالوج الجديد ونعيد رسم الصفحة مع الإبقاء على ما كتبه الزبون */
   function refreshCatalogKeepForm(pid,note){
     var f=$('form'),sv=null;
-    if(f){var sh=document.querySelector('#form input[name="ship"]:checked');sv={n:$('f-name').value,p:$('f-phone').value,w:$('f-wilaya').value,c:$('f-commune').value,a:$('f-addr').value,s:sh?sh.value:'home',q:cur.qty,e:cur.eid}}
+    if(f){var sh=document.querySelector('#form input[name="ship"]:checked');sv={n:$('f-name').value,p:$('f-phone').value,w:cur.locVal?cur.locVal().w:'',c:cur.locVal?cur.locVal().c:'',a:$('f-addr').value,s:sh?sh.value:'home',q:cur.qty,e:cur.eid}}
     formErr(note);
     fetch(API_URL+'?action=catalog&_='+Date.now()).then(function(r){return r.json()}).then(function(c){
       if(!c||!c.ok)return;
@@ -604,9 +653,9 @@ window.__CAT0={"ok":true,"count":4,"content":{"texts":{},"hidden":{}},"theme":{}
       if(ix<0){route();return}
       renderProduct(ix,true);
       if(sv){
-        $('f-name').value=sv.n;$('f-phone').value=sv.p;$('f-commune').value=sv.c;$('f-addr').value=sv.a;cur.qty=sv.q;cur.eid=sv.e;
+        $('f-name').value=sv.n;$('f-phone').value=sv.p;$('f-addr').value=sv.a;cur.qty=sv.q;cur.eid=sv.e;
         var rd=document.querySelector('#form input[name="ship"][value="'+sv.s+'"]');if(rd)rd.checked=true;
-        $('f-wilaya').value=sv.w;$('f-wilaya').dispatchEvent(new Event('change'));
+        if(cur.setLoc)cur.setLoc(sv.w,sv.c);
       }
       formErr(note);
     }).catch(function(){})
@@ -648,9 +697,9 @@ window.__CAT0={"ok":true,"count":4,"content":{"texts":{},"hidden":{}},"theme":{}
       '<div aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none"><label for="f-fax">اترك هذا الحقل فارغًا</label><input id="f-fax" name="fax" tabindex="-1" autocomplete="off"></div>'+
       '<div class="f"><label for="f-name">الاسم الكامل</label><input id="f-name" autocomplete="name" enterkeyhint="next" placeholder="مثال: أمين بن علي"><span class="err" id="e-f-name"></span></div>'+
       '<div class="f"><label for="f-phone">رقم الهاتف</label><input id="f-phone" inputmode="tel" autocomplete="tel" enterkeyhint="next" dir="ltr" placeholder="05 55 12 34 56" style="text-align:right"><span class="err" id="e-f-phone"></span></div>'+
-      '<div class="f"><label for="f-wilaya">الولاية</label><select id="f-wilaya" autocomplete="address-level1"></select><span class="err" id="e-f-wilaya"></span></div>'+
-      '<div class="f"><label for="f-commune">البلدية</label><input id="f-commune" autocomplete="address-level2" enterkeyhint="next" placeholder="اسم البلدية"><span class="err" id="e-f-commune"></span></div>'+
-      '<fieldset class="f full fs"><legend class="lbl">طريقة التسليم</legend><div class="seg"><label><input type="radio" name="ship" value="home" checked>إلى المنزل</label><label><input type="radio" name="ship" value="desk">إلى مكتب التوصيل</label></div></fieldset>'+
+      '<div class="f"><label for="f-wilaya">الولاية</label><div class="cb"><input id="f-wilaya" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="l-wil" enterkeyhint="next" placeholder="اكتب أول حروف الولاية أو اخترها"><button type="button" class="cb-t" tabindex="-1" aria-label="عرض كل الولايات">▾</button><ul class="cb-l" id="l-wil" role="listbox" hidden></ul></div><input type="hidden" id="f-wil-v"><span class="err" id="e-f-wilaya"></span></div>'+
+      '<div class="f"><label for="f-commune">البلدية</label><div class="cb"><input id="f-commune" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="l-com" enterkeyhint="next" placeholder="اختر الولاية أولًا" disabled><button type="button" class="cb-t" tabindex="-1" aria-label="عرض كل البلديات">▾</button><ul class="cb-l" id="l-com" role="listbox" hidden></ul></div><span class="err" id="e-f-commune"></span></div>'+
+      '<fieldset class="f full fs"><legend class="lbl">طريقة التسليم</legend><div class="seg"><label id="sh-home"><input type="radio" name="ship" value="home" checked><span>إلى المنزل<small class="sh-p" id="sp-home"></small></span></label><label id="sh-desk"><input type="radio" name="ship" value="desk"><span>إلى مكتب التوصيل<small class="sh-p" id="sp-desk"></small></span></label></div></fieldset>'+
       '<div class="f full" id="fw-addr"><label for="f-addr">العنوان الكامل</label><input id="f-addr" autocomplete="street-address" enterkeyhint="done" placeholder="الحي، الشارع، رقم المنزل"><span class="err" id="e-f-addr"></span></div>'+
       '<div class="f full"><span class="lbl">الكمية</span><div class="qty"><button type="button" id="q-plus" aria-label="زيادة">+</button><output id="q-val">1</output><button type="button" id="q-minus" aria-label="نقصان">−</button></div><span class="note" id="q-note"></span></div>'+
       '</div><p class="form-err" id="e-form" role="alert" hidden></p><button class="btn" id="f-submit" data-edit="order-btn" style="width:100%;margin-top:18px;min-height:50px" type="submit">تأكيد الطلب · الدفع عند الاستلام</button><p class="note f-hint" id="f-hint" role="status"></p>';
@@ -676,17 +725,45 @@ window.__CAT0={"ok":true,"count":4,"content":{"texts":{},"hidden":{}},"theme":{}
     var ft=h('div','foot rise');ft.style.setProperty('--i','7');makeFoot(ft);box.appendChild(ft);
 
     var qnote=$('q-note');qnote.textContent=offerHint(p);qnote.hidden=!qnote.textContent;
-    var ws=$('f-wilaya');var o0=h('option',null,'اختر الولاية');o0.value='';ws.appendChild(o0);
-    WIL.forEach(function(w,ix){var o=h('option',null,pad(ix+1)+' - '+w);o.value=String(ix+1);ws.appendChild(o)});
+    /* الولاية والبلدية: الولايات التي لا توصل إليها الشركة المفعّلة لا تظهر، والبلديات حسب الولاية المختارة */
+    var ws=$('f-wil-v'),wIn=$('f-wilaya'),cIn=$('f-commune'),loc={w:0,c:null};
+    function wilItems(){var o=[];DZW.forEach(function(x,k){var id=k+1;if(dlWilOk(S.delivery,id))o.push({v:id,t:pad(id)+' - '+x[0],n:x[0],s:x[1],k:nz(x[0]+' '+x[1]+' '+id+' '+pad(id))})});return o}
+    function comItems(){var L=(loc.w&&DZ&&DZ.c&&DZ.c[loc.w])||[];return L.map(function(x){return {v:x,t:x[0],n:x[0],s:x[1],k:nz(x[0]+' '+x[1])}})}
+    function comFree(){return !!loc.w&&(DZF||(DZ&&!(DZ.c&&DZ.c[loc.w]&&DZ.c[loc.w].length)))}
+    function comVal(){if(loc.c)return loc.c[0]+(loc.c[1]?' ('+loc.c[1]+')':'');return comFree()?cIn.value.trim():''}
+    function comState(){
+      cIn.disabled=!loc.w;
+      cIn.placeholder=!loc.w?'اختر الولاية أولًا':(comFree()?'اكتب اسم البلدية':(DZ?'اكتب أول حروف البلدية أو اخترها':'جارٍ تحميل البلديات…'));
+    }
+    function shipAvail(){
+      var w=loc.w,pr={};['home','desk'].forEach(function(t){var b=w?dlBase(S.delivery,w,t):0;pr[t]=b;var lb=$('sh-'+t),sp=$('sp-'+t);if(lb)lb.hidden=!!w&&!b;if(sp){var c2=w&&b?calcWith(S.delivery,p,cur.qty,w,t):null;sp.textContent=c2?(c2.free?'مجاني':fmt(c2.fee)):''}});
+      var sel=document.querySelector('#form input[name="ship"]:checked');
+      if(sel&&w&&!pr[sel.value]){var other=document.querySelector('#form input[name="ship"][value="'+(sel.value==='home'?'desk':'home')+'"]');if(other&&pr[other.value]){other.checked=true;other.dispatchEvent(new Event('change'))}}
+    }
+    var cbW=combo(wIn,$('l-wil'),wilItems,function(it){
+      loc.w=it?it.v:0;loc.c=null;cbC.set(null);ve('f-wilaya','');
+      ws.value=loc.w?String(loc.w):'';comState();shipAvail();ws.dispatchEvent(new Event('change'));
+      if(it&&!comFree()&&DZ)setTimeout(function(){try{cIn.focus()}catch(e){}},60);
+    });
+    var cbC=combo(cIn,$('l-com'),comItems,function(it){loc.c=it?it.v:null;if(it)ve('f-commune','');hintUpd()});
+    cur.setLoc=function(w,c){var it=cbW.find(w);cbW.set(it);loc.w=it?it.v:0;ws.value=loc.w?String(loc.w):'';comState();shipAvail();loadDZ().then(function(){comState();var ci=c?cbC.find(String(c).replace(/\s*\(.*\)\s*$/,'')):null;cbC.set(ci);loc.c=ci?ci.v:null;if(!ci&&comFree())cIn.value=c||'';upd();hintUpd()});upd();hintUpd()};
+    cur.locVal=function(){return {w:ws.value,c:comVal()||cIn.value}};
+    comState();loadDZ().then(function(){if($('f-commune')===cIn){comState();cbC.redraw();hintUpd()}});
     function maxQty(){return 10}
     function shipType(){return document.querySelector('#form input[name="ship"]:checked').value}
     function upd(){
       var c=calcWith(S.delivery,p,cur.qty,+ws.value,shipType());
       $('q-val').textContent=cur.qty;$('s-prod').textContent=p.name+' × '+cur.qty;$('s-price').textContent=fmt(c.sub);
       $('s-disc').textContent=c.disc?'−'+fmt(c.disc):'لا يوجد';
-      $('s-ship').textContent=c.fee===null?'اختر الولاية':(c.free?'مجاني':fmt(c.fee));
+      var sd=$('s-ship');sd.textContent='';
+      if(c.fee===null)sd.textContent=c.na?'غير متوفر لهذه الطريقة':'اختر الولاية';
+      else{if(c.base>c.fee){var sx=h('s',null,fmt(c.base));sx.style.opacity='.6';sx.style.marginInlineEnd='6px';sd.appendChild(sx)}sd.appendChild(document.createTextNode(c.free?'مجاني':fmt(c.fee)))}
       $('s-total').textContent=fmt(c.total);$('bb-price').textContent=+ws.value?('المجموع '+fmt(c.total)):fmt(p.price);
-      $('s-note').textContent=(c.net>=S.delivery.freeOver||c.fs)?'طلبك يشمل التوصيل المجاني.':'أضف '+fmt(S.delivery.freeOver-c.net)+' للحصول على توصيل مجاني. تدفع المبلغ للمندوب عند الاستلام.';
+      var pm=dlPromo(S.delivery),nt='';
+      if(c.fee!==null&&c.free)nt='طلبك يشمل التوصيل المجاني. ';
+      else{var ps=[];if(pm.qty.on&&cur.qty<(+pm.qty.q||2)){var qq=+pm.qty.q||2;ps.push('اطلب '+(qq===2?'قطعتين':qq+' قطع')+' أو أكثر')}if(pm.over.on&&+pm.over.amt>c.net)ps.push('أضف '+fmt(+pm.over.amt-c.net));if(ps.length)nt=ps.join(' أو ')+' للحصول على توصيل مجاني. '}
+      $('s-note').textContent=nt+'تدفع المبلغ للمندوب عند الاستلام.';
+      if(typeof shipAvail==='function'&&loc&&loc.w){['home','desk'].forEach(function(t){var sp=$('sp-'+t);if(sp&&dlBase(S.delivery,loc.w,t)){var c2=calcWith(S.delivery,p,cur.qty,loc.w,t);sp.textContent=c2.free?'مجاني':fmt(c2.fee)}})}
     }
     $('q-plus').onclick=function(){if(cur.qty<maxQty()){cur.qty++;upd()}};
     $('q-minus').onclick=function(){if(cur.qty>1){cur.qty--;upd()}};
@@ -695,7 +772,7 @@ window.__CAT0={"ok":true,"count":4,"content":{"texts":{},"hidden":{}},"theme":{}
     function missing(){
       var m=[],nm=$('f-name').value.trim(),ph=normPhone($('f-phone').value);
       if(nm.length<3)m.push('الاسم');if(!ph)m.push('الهاتف');if(!+ws.value)m.push('الولاية');
-      if(!$('f-commune').value.trim())m.push('البلدية');if(shipType()==='home'&&$('f-addr').value.trim().length<5)m.push('العنوان');
+      if(!comVal())m.push('البلدية');if(shipType()==='home'&&$('f-addr').value.trim().length<5)m.push('العنوان');
       return m;
     }
     function hintUpd(){
@@ -711,15 +788,16 @@ window.__CAT0={"ok":true,"count":4,"content":{"texts":{},"hidden":{}},"theme":{}
     form.addEventListener('focusin',function(){if(!cur.started){cur.started=true;pixelEv('InitiateCheckout',p.name,false,{content_ids:[p.id],content_name:p.name,content_type:'product',value:p.price*cur.qty,currency:'DZD',num_items:cur.qty})}});
     form.addEventListener('submit',function(ev){
       ev.preventDefault();
-      var name=$('f-name').value.trim(),phone=normPhone($('f-phone').value),w=+ws.value,com=$('f-commune').value.trim(),ok=true;
+      var name=$('f-name').value.trim(),phone=normPhone($('f-phone').value),w=+ws.value,com=comVal(),ok=true;
       ve('f-name',name.length<3?'اكتب الاسم الكامل':'');if(name.length<3)ok=false;
       var pOk=!!phone;ve('f-phone',pOk?'':'رقم غير صحيح: 10 أرقام تبدأ بـ 05 أو 06 أو 07 (أو بصيغة +213)');if(!pOk)ok=false;
       ve('f-wilaya',w?'':'اختر الولاية');if(!w)ok=false;
-      ve('f-commune',com?'':'اكتب اسم البلدية');if(!com)ok=false;
+      ve('f-commune',com?'':(comFree()?'اكتب اسم البلدية':'اختر البلدية من القائمة'));if(!com)ok=false;
       var adv=$('f-addr').value.trim(),aNeed=shipType()==='home';
       ve('f-addr',aNeed&&adv.length<5?'اكتب العنوان الكامل (الحي والشارع)':'');if(aNeed&&adv.length<5)ok=false;
       if(!ok){var bad=document.querySelector('#form [aria-invalid="true"]');if(bad)bad.focus();return}
       var ship=shipType(),c=calcWith(S.delivery,p,cur.qty,w,ship);
+      if(c.na){formErr('التوصيل بهذه الطريقة غير متوفر في ولايتك. اختر طريقة التسليم الأخرى.');return}
       function finish(o){
         document.body.classList.add('ordered');
         var dn=$('done');dn.innerHTML='';dn.appendChild(h('h3',null,'وصلنا طلبك '+o.id));
@@ -727,7 +805,7 @@ window.__CAT0={"ok":true,"count":4,"content":{"texts":{},"hidden":{}},"theme":{}
         if(o.tok&&S.settings.upsell!==false)upsell(dn,o,tp);
         var go2=h('a','btn ghost sm','تابع التسوق');go2.href='#store';go2.style.marginTop='12px';dn.appendChild(go2);
         dn.classList.add('show');dn.scrollIntoView({behavior:'smooth',block:'center'});
-        cur.qty=1;cur.started=false;form.reset();upd();hintUpd();
+        cur.qty=1;cur.started=false;form.reset();if(cur.setLoc)cur.setLoc('','');upd();hintUpd();
       }
       /* إضافة منتجات أخرى إلى الشحنة نفسها بعد إرسال الطلب (بلا رسوم توصيل إضافية) */
       function upsell(dn,o,tp){

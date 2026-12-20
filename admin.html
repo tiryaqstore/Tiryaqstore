@@ -267,6 +267,9 @@ textarea{min-height:120px;font-family:var(--f-mono);font-size:12px;direction:ltr
 table.rates{width:100%;border-collapse:collapse;font-size:15px}
 table.rates th,table.rates td{padding:8px;text-align:start;border-bottom:1px solid var(--glass-line)}
 table.rates input{min-height:40px;max-width:140px;text-align:end}
+table.rates tr.off td{opacity:.45}table.rates td:first-child{white-space:nowrap}
+.dl-tw{overflow:auto;max-height:560px;margin-top:10px;border:1px solid var(--glass-line);border-radius:12px}
+.dl-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.dl-row input[type=number]{max-width:140px;min-height:40px}
 .chart{width:100%;overflow-x:auto}
 .attn{display:grid;gap:8px;list-style:none}
 .attn li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);flex-wrap:wrap}
@@ -485,8 +488,22 @@ table.rates input{min-height:40px;max-width:140px;text-align:end}
   var loader=$('loader'),KEY='tiryaq-demo-v2';
 
   /* ================= CONSTANTS & HELPERS ================= */
-  var WIL="أدرار,الشلف,الأغواط,أم البواقي,باتنة,بجاية,بسكرة,بشار,البليدة,البويرة,تمنراست,تبسة,تلمسان,تيارت,تيزي وزو,الجزائر,الجلفة,جيجل,سطيف,سعيدة,سكيكدة,سيدي بلعباس,عنابة,قالمة,قسنطينة,المدية,مستغانم,المسيلة,معسكر,ورقلة,وهران,البيض,إليزي,برج بوعريريج,بومرداس,الطارف,تندوف,تيسمسيلت,الوادي,خنشلة,سوق أهراس,تيبازة,ميلة,عين الدفلى,النعامة,عين تموشنت,غرداية,غليزان,تيميمون,برج باجي مختار,أولاد جلال,بني عباس,عين صالح,عين قزام,تقرت,جانت,المغير,المنيعة".split(",");
-  var SOUTH={1:1,8:1,11:1,30:1,33:1,37:1,39:1,45:1,47:1,49:1,50:1,51:1,52:1,53:1,54:1,55:1,56:1,57:1,58:1};
+/* ===== التوصيل (نفس المنطق في المتجر ولوحة الإدارة والخادم) =====
+   DZW: 69 ولاية [عربي، فرنسي] من github.com/alaeddine3006/Algeria-Cities (MIT).
+   DZP: الولايات الجديدة 59-69 تأخذ رقم ولايتها الأم عند شركة التوصيل (مثل بوسعادة 68 ← المسيلة 28).
+   أسعار الشركة: {رقم الولاية: [المنزل، المكتب]}، و0 = لا توصيل فتُخفى الولاية أو المكتب. */
+var DZS={1:1,8:1,11:1,30:1,33:1,37:1,39:1,45:1,47:1,49:1,50:1,51:1,52:1,53:1,54:1,55:1,56:1,57:1,58:1};
+var DZW=[["أدرار","Adrar"],["الشلف","Chlef"],["الأغواط","Laghouat"],["أم البواقي","Oum El Bouaghi"],["باتنة","Batna"],["بجاية","Béjaïa"],["بسكرة","Biskra"],["بشار","Béchar"],["البليدة","Blida"],["البويرة","Bouira"],["تمنراست","Tamanrasset"],["تبسة","Tébessa"],["تلمسان","Tlemcen"],["تيارت","Tiaret"],["تيزي وزو","Tizi Ouzou"],["الجزائر","Alger"],["الجلفة","Djelfa"],["جيجل","Jijel"],["سطيف","Sétif"],["سعيدة","Saïda"],["سكيكدة","Skikda"],["سيدي بلعباس","Sidi Bel Abbès"],["عنابة","Annaba"],["قالمة","Guelma"],["قسنطينة","Constantine"],["المدية","Médéa"],["مستغانم","Mostaganem"],["المسيلة","M'Sila"],["معسكر","Mascara"],["ورقلة","Ouargla"],["وهران","Oran"],["البيض","El Bayadh"],["إليزي","Illizi"],["برج بوعريريج","Bordj Bou Arreridj"],["بومرداس","Boumerdès"],["الطارف","El Tarf"],["تندوف","Tindouf"],["تيسمسيلت","Tissemsilt"],["الوادي","El Oued"],["خنشلة","Khenchela"],["سوق أهراس","Souk Ahras"],["تيبازة","Tipaza"],["ميلة","Mila"],["عين الدفلى","Aïn Defla"],["النعامة","Naâma"],["عين تموشنت","Aïn Témouchent"],["غرداية","Ghardaïa"],["غليزان","Relizane"],["تيميمون","Timimoun"],["برج باجي مختار","Bordj Badji Mokhtar"],["أولاد جلال","Ouled Djellal"],["بني عباس","Béni Abbès"],["عين صالح","Ain Salah"],["عين قزام","Ain Guezzam"],["تقرت","Touggourt"],["جانت","Djanet"],["المغير","El Meghaier"],["المنيعة","El Menia"],["أفلو","Aflou"],["بريكة","Barika"],["القنطرة","El Kantara"],["بئر العاتر","Bir El Ater"],["العريشة","El Aricha"],["قصر الشلالة","Ksar Chellala"],["عين وسارة","Ain Oussera"],["مسعد","Messaad"],["قصر البخاري","Ksar El Boukhari"],["بوسعادة","Boussaâda"],["الأبيض سيدي الشيخ","El Abiodh Sidi Cheikh"]];
+var DZP={59:3,60:5,61:7,62:12,63:13,64:14,65:17,66:17,67:26,68:28,69:32};
+var ZR_R={1:[1450,970],2:[800,570],3:[950,670],4:[850,570],5:[850,570],6:[800,570],7:[950,620],8:[1000,720],9:[800,570],10:[800,570],11:[1650,1170],12:[900,570],13:[850,570],14:[650,570],15:[800,570],16:[600,520],17:[950,620],18:[800,570],19:[800,570],20:[500,420],21:[800,570],22:[600,570],23:[800,570],24:[800,570],25:[800,570],26:[800,570],27:[800,570],28:[850,620],29:[600,570],30:[1000,720],31:[800,570],32:[1400,720],33:[0,0],34:[800,570],35:[800,570],36:[850,570],37:[0,0],38:[850,570],39:[950,720],40:[800,570],41:[800,570],42:[800,570],43:[800,570],44:[800,570],45:[800,670],46:[800,570],47:[950,670],48:[800,570],49:[1550,0],50:[0,0],51:[1000,620],52:[1300,970],53:[1700,0],54:[1700,0],55:[950,620],56:[0,0],57:[1000,0],58:[1000,0]};
+function dzCw(w){w=+w||0;return w>58?(DZP[w]||0):(w>=1?w:0)}
+function dlRates(dl){if(!dl)return null;if(dl.r&&typeof dl.r==='object')return dl.r;var cs=dl.companies;if(cs&&cs.length){for(var i=0;i<cs.length;i++)if(cs[i]&&cs[i].id===dl.active)return cs[i].r||{};return cs[0].r||{}}return null}
+function dlHas(r){if(!r)return false;for(var k in r)if(Object.prototype.hasOwnProperty.call(r,k))return true;return false}
+function dlBase(dl,wil,ship){var cw=dzCw(wil);if(!cw||!dl)return 0;var r=dlRates(dl);if(dlHas(r)){var pr=r[cw]||r[String(cw)];return pr?(+(ship==='desk'?pr[1]:pr[0])||0):0}var rt=dl.rates||{};return +rt[(DZS[cw]?'s':'n')+'_'+(ship==='desk'?'desk':'home')]||0}
+function dlWilOk(dl,wil){return dlBase(dl,wil,'home')>0||dlBase(dl,wil,'desk')>0}
+function dlPromo(dl){var p=dl&&dl.promo;if(p&&typeof p==='object')return {cut:p.cut||{on:false,amt:0},qty:p.qty||{on:false,q:2},over:p.over||{on:false,amt:0}};var fo=dl?dl.freeOver:'';var on=fo!==''&&fo!==null&&fo!==undefined&&isFinite(+fo);return {cut:{on:false,amt:0},qty:{on:false,q:2},over:{on:on,amt:on?+fo:0}}}
+function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)return {ok:false,base:0,fee:0,free:false};var pm=dlPromo(dl),fee=base;if(pm.cut.on&&+pm.cut.amt>0)fee=Math.max(0,base-(+pm.cut.amt));if(fs||(pm.qty.on&&qty>=(+pm.qty.q||2))||(pm.over.on&&net>=(+pm.over.amt||0)))fee=0;return {ok:true,base:base,fee:fee,free:fee===0}}
+  var WIL=DZW.map(function(x){return x[0]}),SOUTH=DZS;
   var CODE={'Yalidine':'YAL','ZR Express':'ZRX','Procolis':'PRO'};
   var ST={p:'قيد التأكيد',c:'مؤكد',s:'تم الشحن',x:'ملغى'};
   var secrets={carrier:'',capi:'',bot:''};
@@ -515,7 +532,7 @@ table.rates input{min-height:40px;max-width:140px;text-align:end}
   /* price, 10% discount from 2 pieces, free delivery over a threshold */
   function calcWith(dl,p,qty,wil,type){
     var sub=p.price*qty,oc=offerCalc(p,qty,sub),disc=oc.disc,net=sub-disc,fee=null,free=false;
-    if(wil){fee=dl.rates[(SOUTH[wil]?'s':'n')+'_'+type];if(net>=dl.freeOver||oc.fs){fee=0;free=true}}
+    if(wil){var f=dlFee(dl,wil,type,qty,net,oc.fs);fee=f.ok?f.fee:0;free=f.ok&&f.free}
     return {sub:sub,disc:disc,net:net,fee:fee,free:free,total:net+(fee||0)};
   }
 
@@ -525,7 +542,7 @@ table.rates input{min-height:40px;max-width:140px;text-align:end}
   function defaults(){
     return {v:2,products:[],content:{texts:{},hidden:{}},
       settings:{storeName:'ترياق',phone:'',whatsapp:'',dupAlert:true,blocked:[]},
-      delivery:{carrier:'Yalidine',autoSend:false,freeOver:8000,rates:{n_home:600,n_desk:400,s_home:900,s_desk:700}},
+      delivery:{carrier:'ZR Express',autoSend:false,freeOver:8000,rates:{n_home:600,n_desk:400,s_home:900,s_desk:700}},
       pixel:{id:'',test:'',events:{PageView:true,ViewContent:true,InitiateCheckout:true,Purchase:true}},
       tg:{chat:'',chats:[]},orders:[],seq:1000,logs:[],tgLog:[]};
   }
@@ -715,7 +732,7 @@ table.rates input{min-height:40px;max-width:140px;text-align:end}
     if(s==='c'){pixelEv('Purchase',o.id+' · '+o.total+' DZD');if(S.delivery.autoSend)shipOrder(o)}
     save();refreshAdminKeep();
   }
-  function shipOrder(o){if(LIVE){setSt('الإرسال إلى شركة التوصيل هو الخطوة القادمة',true);return}var cr=S.delivery.carrier;o.carrier=cr;o.trk=CODE[cr]+'-'+(Math.floor(Math.random()*9e7)+1e7)+'DZ';o.status='s'}
+  function shipOrder(o){if(LIVE){setSt('الإرسال إلى شركة التوصيل هو الخطوة القادمة',true);return}var cr=S.delivery.carrier;o.carrier=cr;o.trk=(CODE[cr]||'TRK')+'-'+(Math.floor(Math.random()*9e7)+1e7)+'DZ';o.status='s'}
   function refreshAdminKeep(){
     if(bg.area!=='admin'||!authed)return;
     drawSidebar();
@@ -1482,7 +1499,7 @@ table.rates input{min-height:40px;max-width:140px;text-align:end}
       bd.appendChild(h('h4','ve-sub','ما يدفعه الزبون فعليًا (سعر القطعة '+fmt(p.price)+')'));
       var tw=h('div','ve-tw'),tbl=h('table','ve-tbl'),th=h('tr');['الكمية','قبل الخصم','الخصم','بعد الخصم','التوصيل'].forEach(function(x){th.appendChild(h('th',null,x))});tbl.appendChild(th);
       for(var q3=1;q3<=5;q3++){var sub=p.price*q3,oc=offerCalc(p,q3,sub),net=sub-oc.disc,tr=h('tr');
-        [String(q3),fmt(sub),oc.disc?'−'+fmt(oc.disc):'—',fmt(net),(net>=S.delivery.freeOver||oc.fs)?'مجاني':'حسب الولاية'].forEach(function(x){tr.appendChild(h('td',null,x))});tbl.appendChild(tr)}
+        [String(q3),fmt(sub),oc.disc?'−'+fmt(oc.disc):'—',fmt(net),(function(){var pm=dlPromo(S.delivery);return (oc.fs||(pm.qty.on&&q3>=(+pm.qty.q||2))||(pm.over.on&&net>=(+pm.over.amt||0)))?'مجاني':'حسب الولاية'})()].forEach(function(x){tr.appendChild(h('td',null,x))});tbl.appendChild(tr)}
       tw.appendChild(tbl);bd.appendChild(tw);
       var ac=h('div','ve-ir');ac.appendChild(btn('إضافة مربع العروض إلى الصفحة','btn sm',function(){closeSheet();insertOfferBox()}));ac.appendChild(btn('تم','btn ghost sm',closeSheet));bd.appendChild(ac);
     }
@@ -1597,12 +1614,85 @@ table.rates input{min-height:40px;max-width:140px;text-align:end}
   }
 
   /* ---- delivery ---- */
+  /* إعدادات قديمة بلا شركات: نضيف ZR Express بأسعارها وخانة لشركة أخرى، ونحوّل «حد التوصيل المجاني» إلى عرض */
+  function dlFixC(dl){
+    if(!dl.companies||!dl.companies.length){dl.companies=[{id:'zr',name:'ZR Express',r:JSON.parse(JSON.stringify(ZR_R))},{id:'c2',name:'شركة أخرى',r:{}}];dl.active='zr';dl.carrier='ZR Express'}
+    if(!dl.active)dl.active=dl.companies[0].id;
+    var pm=dl.promo&&typeof dl.promo==='object'?dl.promo:dlPromo(dl);
+    pm.cut=pm.cut||{on:false,amt:200};pm.qty=pm.qty||{on:false,q:2};pm.over=pm.over||{on:false,amt:8000};dl.promo=pm;
+    return dl;
+  }
   function adminDelivery(w){
-    var dl=S.delivery,p=panel('الربط مع شركة التوصيل','محاكاة');
-    var car=h('select');car.id='d-car';Object.keys(CODE).forEach(function(k){var o=h('option',null,k);if(k===dl.carrier)o.selected=true;car.appendChild(o)});
-    car.addEventListener('change',function(){dl.carrier=car.value;save()});
+    var dl=dlFixC(S.delivery),pm=dl.promo,edit=dl.active;
+    function comp(id){for(var i=0;i<dl.companies.length;i++)if(dl.companies[i].id===id)return dl.companies[i];return dl.companies[0]}
+    function syncFree(){dl.freeOver=pm.over.on?(+pm.over.amt||0):''}
+
+    /* 1) الشركة المفعّلة */
+    var a=panel('شركة التوصيل المستعملة في المتجر');
+    var sel=h('select');sel.id='d-act';
+    function fillSel(){sel.innerHTML='';dl.companies.forEach(function(co){var o=h('option',null,co.name+(dlHas(co.r)?'':' (بلا أسعار بعد)'));o.value=co.id;if(co.id===dl.active)o.selected=true;sel.appendChild(o)})}
+    fillSel();
+    sel.addEventListener('change',function(){dl.active=sel.value;dl.carrier=comp(sel.value).name;edit=sel.value;save();drawRates();note();preview()});
+    a.appendChild(fld('الشركة المفعّلة',sel,'الزبون يرى أسعار هذه الشركة فقط، والولايات التي سعرها 0 عندها لا تظهر له.'));
+    var nt=h('p','note');a.appendChild(nt);
+    function note(){var co=comp(dl.active),n=0;for(var i=1;i<=69;i++)if(dlWilOk(dl,i))n++;nt.textContent=dlHas(co.r)?('الزبون يرى الآن '+n+' ولاية من 69 (الولايات الجديدة 59 إلى 69 تأخذ سعر ولايتها الأم).'):'هذه الشركة بلا أسعار بعد، فيُستعمل مؤقتًا سعر الشمال والجنوب القديم. املأ جدولها في الأسفل.'}
+    note();w.appendChild(a);
+
+    /* 2) عروض التوصيل: لكل عرض زر تشغيل وإيقاف ومبلغ */
+    var pp=panel('عروض التوصيل');
+    function promoRow(key,label,field,unit,step,min,hint){
+      var box=h('div','f'),row=h('div','dl-row');
+      var i=inp('dp-'+key+'-v','number',pm[key][field]);i.min=String(min);i.step=step;i.disabled=!pm[key].on;i.setAttribute('aria-label',label);
+      var s=sw('dp-'+key,!!pm[key].on,label,function(v){pm[key].on=v;i.disabled=!v;syncFree();save();preview()});
+      i.addEventListener('input',function(){var v=parseInt(i.value,10);if(v>=min){pm[key][field]=v;syncFree();save();preview()}});
+      row.appendChild(s);row.appendChild(i);row.appendChild(h('span','note',unit));box.appendChild(row);if(hint)box.appendChild(h('span','note',hint));pp.appendChild(box);
+    }
+    promoRow('cut','تخفيض على سعر التوصيل في كل الولايات','amt','دج','50',0,'مثال: 200 تعني أن توصيلًا سعره 800 دج يظهر للزبون 600 دج. السعر لا ينزل تحت 0.');
+    promoRow('qty','توصيل مجاني ابتداءً من عدد قطع','q','قطع أو أكثر','1',2,'مثال: 2 تعني أن من يطلب قطعتين أو أكثر من المنتج يحصل على توصيل مجاني.');
+    promoRow('over','توصيل مجاني إذا بلغ المبلغ','amt','دج أو أكثر','500',0,'المبلغ بعد خصم المنتج.');
+    var pv=h('p','okmsg');pv.style.marginTop='10px';pp.appendChild(pv);
+    function preview(){
+      var f=dlFee(dl,16,'home',1,0,false),f2=dlFee(dl,16,'home',2,0,false);
+      var t=function(x){return x.ok?(x.base!==x.fee?fmt(x.base)+' ← '+(x.fee?fmt(x.fee):'مجاني'):fmt(x.fee)):'غير متوفر'};
+      pv.textContent='مثال الآن (الجزائر العاصمة، إلى المنزل): قطعة واحدة '+t(f)+' · قطعتان '+t(f2);
+    }
+    preview();w.appendChild(pp);
+
+    /* 3) جدول أسعار كل شركة: 58 ولاية، المنزل والمكتب، و0 = لا توصيل */
+    var r=panel('أسعار الولايات حسب الشركة (دج)');
+    var es=h('select');es.id='d-edit';
+    var nameI=inp('d-cname','text','');nameI.maxLength=40;
+    function fillEs(){es.innerHTML='';dl.companies.forEach(function(co){var o=h('option',null,co.name);o.value=co.id;if(co.id===edit)o.selected=true;es.appendChild(o)})}
+    es.addEventListener('change',function(){edit=es.value;drawRates()});
+    nameI.addEventListener('input',function(){var co=comp(edit),v=nameI.value.trim();if(!v)return;co.name=v.slice(0,40);if(co.id===dl.active)dl.carrier=co.name;save();fillSel();var o=es.querySelector('option[value="'+co.id+'"]');if(o)o.textContent=co.name});
+    var g=h('div','g2');g.appendChild(fld('عرض وتعديل أسعار',es));g.appendChild(fld('اسم الشركة',nameI));r.appendChild(g);
+    var tools=h('div','acts'),tmsg=h('span');
+    tools.appendChild(btn('+ إضافة شركة','btn ghost sm',function(){if(dl.companies.length>=6){msg(tmsg,'الحد 6 شركات',true);return}var id='c'+Date.now().toString(36).slice(-6);dl.companies.push({id:id,name:'شركة جديدة',r:{}});edit=id;save();fillSel();drawRates();note()}));
+    var rz=btn('استرجاع أسعار ZR الأصلية','btn ghost sm',function(){comp(edit).r=JSON.parse(JSON.stringify(ZR_R));save();drawRates();fillSel();note();preview();msg(tmsg,'رجعت أسعار ZR كما في قائمتهم')});
+    var del=confirmBtn('حذف هذه الشركة','btn danger sm',function(){if(dl.companies.length<2)return;dl.companies=dl.companies.filter(function(c){return c.id!==edit});if(!dl.companies.some(function(c){return c.id===dl.active})){dl.active=dl.companies[0].id;dl.carrier=dl.companies[0].name}edit=dl.active;save();fillSel();drawRates();note();preview()});
+    tools.appendChild(rz);tools.appendChild(del);tools.appendChild(tmsg);r.appendChild(tools);
+    r.appendChild(h('p','note','اكتب 0 في الخانة إذا كانت الشركة لا توصل: 0 في الخانتين يخفي الولاية عن الزبون، و0 في «المكتب» يخفي خيار المكتب فقط.'));
+    var tw=h('div','dl-tw');r.appendChild(tw);
+    var kids=[];for(var nw=59;nw<=69;nw++)kids.push(DZW[nw-1][0]+' ← '+DZW[DZP[nw]-1][0]);
+    r.appendChild(h('p','note','الولايات الجديدة تأخذ سعر ولايتها الأم: '+kids.join('، ')+'.'));
+    function drawRates(){
+      var co=comp(edit);nameI.value=co.name;fillEs();rz.hidden=co.id!=='zr';del.hidden=dl.companies.length<2;
+      tw.innerHTML='';var tb=h('table','rates'),hd=h('tr');['الولاية','إلى المنزل','إلى المكتب'].forEach(function(x){hd.appendChild(h('th',null,x))});tb.appendChild(hd);
+      for(var k=1;k<=58;k++)(function(k){
+        var tr=h('tr'),pr=co.r[k]||co.r[String(k)]||[0,0];tr.appendChild(h('td',null,pad(k)+' - '+DZW[k-1][0]));
+        [0,1].forEach(function(j){var td=h('td'),i=inp('rt-'+k+'-'+j,'number',pr[j]||0);i.min='0';i.step='50';i.setAttribute('aria-label',DZW[k-1][0]+' '+(j?'إلى المكتب':'إلى المنزل'));
+          i.addEventListener('input',function(){var v=parseInt(i.value,10);if(!(v>=0))v=0;var c0=co.r[k]||co.r[String(k)]||[0,0],c1=[+c0[0]||0,+c0[1]||0];c1[j]=v;co.r[k]=c1;tr.classList.toggle('off',!c1[0]&&!c1[1]);save();fillSel();note();preview()});
+          td.appendChild(i);tr.appendChild(td)});
+        if(!(+pr[0])&&!(+pr[1]))tr.classList.add('off');tb.appendChild(tr);
+      })(k);
+      tw.appendChild(tb);
+    }
+    drawRates();w.appendChild(r);
+
+    /* 4) الربط الآلي (API): يأتي في الخطوة القادمة */
+    var p=panel('الربط الآلي مع شركة التوصيل',LIVE?'الخطوة القادمة':'محاكاة');
     var tk=inp('d-tok','password',secrets.carrier,phSec('carrier','API Token'));tk.setAttribute('dir','ltr');tk.autocomplete='off';tk.addEventListener('input',function(){secrets.carrier=tk.value});tk.addEventListener('change',function(){secSave(tk,'CARRIER_TOKEN','carrier')});
-    var g=h('div','g2');g.appendChild(fld('الشركة',car));g.appendChild(fld('API Token',tk,(LIVE?'يُرسل إلى الخادم ويُخزَّن هناك، ولا يُعرض هنا مرة أخرى.':'مخفي ولا يُحفظ في المتصفح. لا تدخل token حقيقيًا في هذا العرض.')));p.appendChild(g);
+    p.appendChild(fld('API Token',tk,(LIVE?'يُرسل إلى الخادم ويُخزَّن هناك، ولا يُعرض هنا مرة أخرى.':'مخفي ولا يُحفظ في المتصفح. لا تدخل token حقيقيًا في هذا العرض.')));
     var out=h('span');var row=h('div','acts');
     row.appendChild(btn('اختبار الاتصال','btn sm',function(){
       out.textContent='جارٍ الاتصال...';out.className='note';
@@ -1610,16 +1700,6 @@ table.rates input{min-height:40px;max-width:140px;text-align:end}
     }));row.appendChild(out);p.appendChild(row);
     p.appendChild(sw('d-auto',dl.autoSend,'إرسال الطلب إلى الشركة تلقائيًا عند التأكيد',function(v){dl.autoSend=v;save()}));
     w.appendChild(p);
-    var r=panel('أسعار التوصيل (دج)');
-    var tb=h('table','rates'),hd=h('tr');['المنطقة','إلى المنزل','إلى المكتب'].forEach(function(x){hd.appendChild(h('th',null,x))});tb.appendChild(hd);
-    [['n','الشمال'],['s','الجنوب']].forEach(function(z){
-      var tr=h('tr');tr.appendChild(h('td',null,z[1]));
-      ['home','desk'].forEach(function(ty){var td=h('td'),i=inp('rt-'+z[0]+ty,'number',dl.rates[z[0]+'_'+ty]);i.min='0';i.step='50';i.setAttribute('aria-label',z[1]+' '+(ty==='home'?'إلى المنزل':'إلى المكتب'));i.addEventListener('input',function(){var v=parseInt(i.value,10);if(v>=0){dl.rates[z[0]+'_'+ty]=v;save()}});td.appendChild(i);tr.appendChild(td)});
-      tb.appendChild(tr);
-    });
-    var tw=h('div');tw.style.overflowX='auto';tw.appendChild(tb);r.appendChild(tw);
-    var fo=inp('d-free','number',dl.freeOver);fo.min='0';fo.step='500';fo.addEventListener('input',function(){var v=parseInt(fo.value,10);if(v>=0){dl.freeOver=v;save()}});
-    r.appendChild(fld('حد التوصيل المجاني (دج)',fo,'الطلبات التي مجموعها بعد الخصم يساوي هذا المبلغ أو يزيد توصيلها مجاني.'));w.appendChild(r);
   }
 
   /* ---- pixel ---- */
