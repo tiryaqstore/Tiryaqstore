@@ -769,14 +769,21 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
       /* الخروج من الزهرة: الحلقة تبدأ صغيرة عند الزهرة وتدور بسرعة ثم تستقر، وكل بطاقة تنقلب إلى وجهها */
       scene.style.visibility='hidden';nav.style.visibility='hidden';
       function start(){
-      scene.style.visibility='';nav.style.visibility='';
-      fx0=bloomXY.x-window.innerWidth/2;fy0=bloomXY.y-window.innerHeight/2;
+      wraps.forEach(function(o){o.w.style.visibility='hidden'});
+      scene.style.visibility='';
+      fx0=0;fy0=0;
+      var now0=Date.now();introS=introEnd=now0;rot=0;target=0;
       if(!reduce){
-        introS=Date.now();introEnd=introS+2000;rot=-300;
-        scene.style.transform='translate('+fx0+'px,'+fy0+'px) scale(.06)';scene.style.opacity=0;
-        wraps.forEach(function(o,i){an(o.fl,[{transform:'rotateX(-110deg) translateY(30px) scale(.75)'},{transform:'rotateX(0) translateY(0) scale(1)'}],{duration:1400,delay:120+i*110,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'})});
-        an(nav,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:600,delay:1700,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
-      }
+        /* البطاقات تخرج من الزهرة واحدة تلو الأخرى: الأمامية أولًا ثم جاراتها */
+        var ord=[0],GAP=420;for(var a=1;ord.length<N;a++){ord.push(a%N);if(ord.length<N)ord.push((N-a)%N)}
+        var dx=bloomXY.x-window.innerWidth/2,dy=bloomXY.y-(window.innerHeight/2-14);
+        ord.forEach(function(i,k){setTimeout(function(){if(!alive)return;var o=wraps[i];o.w.style.visibility='';
+          if(k>0)ofxSnd.play('whoosh',.28,1.15);
+          an(o.fl,[{transform:'translate3d('+dx.toFixed(0)+'px,'+dy.toFixed(0)+'px,-220px) rotateY(-160deg) scale(.12)'},{transform:'translate3d(0,-14px,30px) rotateY(8deg) scale(1.03)',offset:.7},{transform:'none'}],{duration:950,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
+        },k*GAP)});
+        idleT=now0+N*GAP;
+        nav.style.visibility='';an(nav,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:600,delay:N*GAP,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
+      }else{wraps.forEach(function(o){o.w.style.visibility=''});nav.style.visibility=''}
       requestAnimationFrame(tick);
       }
       return{stop:stop,goTo:goTo,start:start};
@@ -820,7 +827,7 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
           stage.classList.remove('wait');
           if(P){P.wait(false);ofxSnd.play('bloom',1);await P.go(1,1300);var bp=P.bloomPt();cx=bp.x;cy=bp.y}else ofxSnd.play('bloom',1);
           an(glow,[{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1.3)'},{opacity:.55,transform:'scale(1)'}],{duration:1100,fill:'forwards'});
-          bloomXY={x:cx,y:cy};burst(cx,cy);if(P){P.celebrate();setTimeout(function(){if(P&&P.freeze)P.freeze()},1500)}
+          bloomXY={x:cx,y:cy};burst(cx,cy);if(P){P.celebrate();setTimeout(function(){if(P&&P.freeze)P.freeze()},1250)}
           an(stage,[{transform:'translate(-50%,-56%) scale(1)',opacity:1},{transform:'translate(-50%,-64%) scale(.82)',opacity:.33}],{duration:1400,delay:200,easing:'ease-in-out',fill:'forwards'});
           await wait(220);
         }else{if(P)P.set(1);stage.style.opacity=.3}
@@ -1041,7 +1048,7 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
       tm.textContent='ينتهي العرض خلال '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
       if(!s){clearInterval(iv);tm.textContent='انتهى العرض';yes.disabled=true}},1000);
     var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-    if(!reduce)setTimeout(function(){ofxNeedThree(function(ok){if(!ok||!box.isConnected){cv.remove();return}g3=ofx3d(cv,p,others,!!po.gift);if(!g3)cv.remove()})},3900);else cv.remove();
+    if(!reduce)setTimeout(function(){ofxNeedThree(function(ok){if(!ok||!box.isConnected){cv.remove();return}g3=ofx3d(cv,p,others,!!po.gift);if(!g3)cv.remove()})},5000);else cv.remove();
     yes.onclick=function(e){
       e.stopPropagation();if(yes.disabled)return;yes.disabled=true;var t0=yes.textContent;yes.textContent='جارٍ الإضافة…';msg.hidden=true;
       api('upsell',{tok:o.tok,pid:p.id,qty:1,po:1},'').then(function(r){
