@@ -1793,6 +1793,30 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
     p.appendChild(sw('s-dup',s.dupAlert,'تنبيه تكرار الهاتف في الطلبات',function(v){s.dupAlert=v;save()}));
     p.appendChild(sw('s-up',s.upsell!==false,'بعد إرسال الطلب: اعرض على الزبون إضافة منتجات أخرى إلى الشحنة نفسها (بلا رسوم توصيل إضافية)',function(v){s.upsell=v;save()}));w.appendChild(p);
 
+    /* عرض ما بعد الطلب: يظهر في بطاقة رسوم النبتة مع المنتجات ثلاثية الأبعاد */
+    var po=s.po||(s.po={on:false,pid:'',price:0,gift:'',head:''}),poP=panel('عرض بعد الطلب (مع رسوم النبتة)');
+    poP.appendChild(h('p','note','بعد أن يُسجَّل الطلب تنبت نبتة وتتفجر، ثم تظهر رسالة الترحيب وتحتها هذا العرض مع منتجاتك تدور بحركة ثلاثية الأبعاد. الزبون يضيفه بلمسة إلى الشحنة نفسها بلا توصيل إضافي.'));
+    poP.appendChild(sw('po-on',!!po.on,'تشغيل العرض',function(v){po.on=v;save();poPv()}));
+    var poS=h('select');poS.id='po-pid';poS.appendChild(new Option('— اختر المنتج —',''));
+    S.products.forEach(function(x){if(x.price>0)poS.appendChild(new Option(x.name+' ('+fmt(x.price)+')',x.id))});poS.value=po.pid||'';
+    var poR=inp('po-price','number',po.price||'');poR.min='1';poR.setAttribute('dir','ltr');
+    var poG=inp('po-gift','text',po.gift||'','مثال: عسل صغير 50 غ (اتركه فارغًا إن لم توجد هدية)');poG.maxLength=60;
+    var poH=inp('po-head','text',po.head||'','عرض خاص لك الآن 🎁');poH.maxLength=80;
+    var poGrid=h('div','g2');poGrid.appendChild(fld('المنتج المعروض',poS));poGrid.appendChild(fld('سعر العرض (دج)',poR));poGrid.appendChild(fld('الهدية',poG));poGrid.appendChild(fld('عنوان العرض',poH));poP.appendChild(poGrid);
+    var poV=h('p','note');poV.id='po-prev';poP.appendChild(poV);
+    poP.appendChild(sw('s-fxsnd',s.fxSnd!==false,'أصوات الرسوم (للزبون زر لكتمها)',function(v){s.fxSnd=v;save()}));
+    function poPv(){
+      var x=null;S.products.forEach(function(q){if(q.id===po.pid)x=q});
+      if(!x){poV.textContent='اختر منتجًا لعرضه.';poV.style.color='';return}
+      if(!(+po.price>0)||+po.price>x.price){poV.textContent='سعر العرض يجب أن يكون بين 1 و'+fmt(x.price)+'.';poV.style.color='var(--coral)';return}
+      poV.style.color='';poV.textContent=(po.on?'سيظهر للزبون: ':'(متوقف) ')+'اشترِ '+x.name+' بـ '+fmt(+po.price)+(+po.price<x.price?' بدل '+fmt(x.price):'')+(po.gift?' واحصل على '+po.gift+' هدية':'')+'.';
+    }
+    poS.addEventListener('change',function(){po.pid=poS.value;save();poPv()});
+    poR.addEventListener('input',function(){po.price=poR.value===''?0:+poR.value;save();poPv()});
+    poG.addEventListener('input',function(){po.gift=poG.value;save();poPv()});
+    poH.addEventListener('input',function(){po.head=poH.value;save()});
+    poPv();w.appendChild(poP);
+
     var pr=panel('حماية الطلبات');
     var ac=inp('s-ac','number',s.autoCancelHours===undefined?48:s.autoCancelHours);ac.min='0';ac.max='720';ac.setAttribute('dir','ltr');
     ac.addEventListener('input',function(){s.autoCancelHours=ac.value===''?'':+ac.value;save()});
