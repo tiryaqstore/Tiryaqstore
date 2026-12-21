@@ -411,6 +411,9 @@ fieldset.fs{border:0;padding:0;margin:0;min-width:0}fieldset.fs legend{padding:0
 @media (prefers-reduced-motion:reduce){.ofx-tilt,.ofx-yes,.ofx-note i,.ofx-dust i,.ofx-plant.wait .ofx-glow{animation:none}}
 
 .ofx-face .btn{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif}
+/* شريط «اطلب الآن» يختفي أثناء الكتابة ويعود بعدها */
+.buybar{transition:opacity .25s ease,translate .3s cubic-bezier(.22,1,.36,1)}
+body.typing .buybar{opacity:0;translate:0 140%;pointer-events:none}
 
 </style>
 </head>
@@ -709,10 +712,13 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
       function hov(e){if(drag||e.pointerType==='touch')return;tx=Math.max(-1,Math.min(1,(e.clientX/window.innerWidth-.5)*2));ty=Math.max(-1,Math.min(1,(e.clientY/window.innerHeight-.5)*2))}
       ov.addEventListener('pointermove',hov);
       function ori(e){if(e.gamma==null||e.beta==null)return;if(!g0)g0={g:e.gamma,b:e.beta};gyro=true;
-        tx=Math.max(-1,Math.min(1,(e.gamma-g0.g)/15));ty=Math.max(-1,Math.min(1,(e.beta-g0.b)/15));
+        tx=Math.max(-1,Math.min(1,(e.gamma-g0.g)/11));ty=Math.max(-1,Math.min(1,(e.beta-g0.b)/11));
         /* إعادة المركز ببطء حتى لا يبقى الميلان عالقًا إذا غيّر الزبون وضعية الإمساك */
-        g0.g+=(e.gamma-g0.g)*.004;g0.b+=(e.beta-g0.b)*.004}
+        g0.g+=(e.gamma-g0.g)*.0007;g0.b+=(e.beta-g0.b)*.0007}
       window.addEventListener('deviceorientation',ori);
+      /* آيفون: إن لم يُمنح إذن الحركة عند الطلب نطلبه عند أول لمسة على البطاقات */
+      var askedP=false;function askP(){if(gyro||askedP)return;askedP=true;try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')DeviceOrientationEvent.requestPermission().then(function(r){if(r!=='granted')askedP=false}).catch(function(){askedP=false})}catch(e){}}
+      ov.addEventListener('touchend',askP,{passive:true});ov.addEventListener('click',askP);
       function mv(e){if(!drag)return;var dx=e.clientX-drag.x;if(Math.abs(dx)>6)drag.m=true;rot=drag.r+dx*.35;target=rot}
       function up(e){if(!drag)return;var dx=e.clientX-drag.x,dt=Math.max(1,Date.now()-drag.t);var v=dx/dt*.35*180;target=Math.round((rot+v)/step)*step;idleT=Date.now()+5000;drag=null}
       function onKey(e){if(e.key==='ArrowLeft')next.onclick();else if(e.key==='ArrowRight')prev.onclick()}document.addEventListener('keydown',onKey);
@@ -1058,6 +1064,14 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
     };
     return box;
   }
+
+/* إخفاء شريط الطلب السفلي ما دام الزبون يكتب في حقل */
+(function(){
+  function isField(e){return e&&(e.tagName==='TEXTAREA'||e.tagName==='SELECT'||(e.tagName==='INPUT'&&!/^(checkbox|radio|button|submit|range|color|file)$/i.test(e.type)))}
+  var t=null;
+  document.addEventListener('focusin',function(ev){if(isField(ev.target)){clearTimeout(t);document.body.classList.add('typing')}});
+  document.addEventListener('focusout',function(){clearTimeout(t);t=setTimeout(function(){if(!isField(document.activeElement))document.body.classList.remove('typing')},150)});
+})();
 
   function save(){}
 
