@@ -262,7 +262,7 @@ body.intro-gone #intro{opacity:0!important;transition:none!important}
 #shint.on{opacity:.55}
 #shint svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:shb 1.6s ease-in-out infinite}
 @keyframes shb{50%{transform:translateY(6px)}}
-body[data-view="home"] #shint{display:none}
+body[data-view="home"] #shint{display:none}body[data-view="store"] #shint span{padding:3px 14px;border-radius:99px;background:rgba(9,18,12,.78);display:none}
 .strip{display:flex;align-items:center;min-height:60px}
 .defbox{position:relative;z-index:2;padding:11px 15px;border-radius:16px;max-width:min(58%,320px);flex:0 1 auto}
 .defbox p{font-family:var(--f-display);font-size:var(--def-fs,15px);font-weight:600;line-height:1.5}
@@ -314,8 +314,12 @@ body[data-view="home"] #shint{display:none}
 .card.hasimg{min-height:300px;justify-content:flex-end}
 .card.hasimg .pic{position:absolute;inset:0;height:auto;display:block;background:none}
 .card.hasimg .pic img{width:100%;height:100%;object-fit:cover;border-radius:0}
-.card.hasimg .body{position:relative;z-index:1;margin-top:auto;padding:80px 16px 16px;background:linear-gradient(to top,rgba(6,12,7,.97) 0%,rgba(6,12,7,.85) 40%,rgba(6,12,7,0) 100%)}
-.card.hasimg h3,.card.hasimg .price{color:#fff}
+.card.hasimg .body{position:relative;z-index:1;flex:none;margin-top:auto;padding:52px 16px 14px;background:linear-gradient(to top,rgba(6,12,7,.96) 0,rgba(6,12,7,.86) 58%,rgba(6,12,7,0) 100%)}
+.card.hasimg{-webkit-backdrop-filter:none;backdrop-filter:none;background:#12231A}.card.hasimg .body{gap:2px}.card.hasimg .row{margin-top:0;padding-top:6px}
+#grid .card{transition:transform .3s var(--ease)}.th-in{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}.th-in rect{fill:none;stroke:var(--gold);stroke-width:2.5}
+#grid .card.th-w{visibility:hidden}
+.card.hasimg h3,.card.hasimg .price{color:#fff}.card .price{white-space:nowrap}
+@media(min-width:860px){#grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}}
 .ppic.hasimg{display:block;position:relative;min-height:0;aspect-ratio:1/1;max-height:82vh;padding:0;overflow:hidden}
 .ppic .gal{position:absolute;inset:0}
 .ppic .gal img{max-height:none;max-width:none;border-radius:0}
@@ -455,8 +459,18 @@ body.typing .buybar{opacity:0;translate:0 140%;pointer-events:none}
 .tqb img,.tqb canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 .tqb::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,14,9,.88) 0,rgba(6,14,9,.35) 34%,transparent 60%);pointer-events:none}
 .tqb .h2{position:absolute;z-index:2;right:18px;bottom:14px;margin:0;font-size:clamp(32px,4.6vw,46px);text-shadow:0 2px 14px rgba(0,0,0,.8)}
-.tqb .tqb-t{position:absolute;z-index:2;left:18px;bottom:20px;color:var(--gold);font-size:14px;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.tqb .tqb-t{position:absolute;z-index:2;left:18px;bottom:20px;color:var(--gold);font-size:16px;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .tqb .backbtn{position:absolute;z-index:3;left:12px;top:12px;margin:0;background:rgba(9,18,12,.62)}
+.pitch{background:#F4ECE1;color:#1F3A24;border-radius:20px;padding:18px 20px;box-shadow:0 18px 50px -20px rgba(0,0,0,.6)}
+.pitch p{font-family:var(--f-display);font-weight:700;font-size:var(--def-fs,clamp(28px,7.6vw,42px));line-height:1.35;text-wrap:balance}
+.pitch ul{list-style:none;margin-top:12px;display:grid;gap:8px}
+.pitch li{display:flex;align-items:center;gap:10px;color:#2C2621;font-size:var(--tk-fs,18px);line-height:1.45}.pitch li b{font-weight:600}.pitch li svg{width:26px;height:26px;color:#9A5B06;flex:none}
+@media(min-width:860px){.pitch{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:24px 30px}.pitch ul{margin:0;flex:none}}
+/* بعد اكتمال الرسمة يصير المربع شريطا */
+.tqb{--tf:calc(clamp(32px,4.6vw,46px)*1.25);--th:calc(var(--tf) + 54px)}#v-store{overflow-anchor:none}
+.tqb::before{content:'';position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;background:linear-gradient(270deg,rgba(6,14,9,.92) 0,rgba(6,14,9,.6) 48%,rgba(6,14,9,.25) 100%);transition:opacity .9s ease}
+.tqb.slim{aspect-ratio:auto;height:var(--th)}.tqb.slim::before{opacity:1}
+.tqb.slim .h2{top:8px;bottom:auto}.tqb.slim .tqb-t{left:auto;right:18px;bottom:auto;top:calc(var(--tf) + 12px)}.tqb.slim .backbtn{top:calc(var(--th)/2 - 22px)}
 .tqb.pre img,.tqb.pre .h2,.tqb.pre .tqb-t{opacity:0}
 .tqcred{font-size:12px;opacity:.8}
 /* ===== حركات الأزرار (22 ديسمبر) ===== */
@@ -532,15 +546,15 @@ body.bk #v-store.on .tk{animation:none;opacity:1}
 
 <section class="view" id="v-store" data-view="store">
   <div class="page">
-    <div class="strip rise" style="--i:0">
-      <div class="defbox glass blk" data-block="store-intro"><p data-edit="store-intro-t">مفتاح الحفاظ على صحتك من قلب الطبيعة</p></div>
-      <div class="tks">
-        <span class="tk blk" data-block="trust-1" style="--d:.6s"><i></i><b data-edit="trust-1-t">الدفع عند الاستلام</b></span>
-        <span class="tk blk" data-block="trust-2" style="--d:1.5s"><i></i><b data-edit="trust-2-t">توصيل إلى 58 ولاية</b></span>
-        <span class="tk blk" data-block="trust-3" style="--d:2.4s"><i></i><b data-edit="trust-3-t">خدمة عملاء متوفرة دائمًا</b></span>
-      </div>
+    <div class="pitch rise" style="--i:0">
+      <div class="blk" data-block="store-intro"><p data-edit="store-intro-t">مفتاح الحفاظ على صحتك من قلب الطبيعة</p></div>
+      <ul>
+        <li class="blk" data-block="trust-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="2"/><circle cx="12" cy="12.5" r="2.6"/></svg><b data-edit="trust-1-t">الدفع عند الاستلام</b></li>
+        <li class="blk" data-block="trust-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5H14v10H2.500zM14 10h4l3.500 3.500v3H14z"/><circle cx="7" cy="18" r="1.900"/><circle cx="17.500" cy="18" r="1.900"/></svg><b data-edit="trust-2-t">توصيل إلى 58 ولاية</b></li>
+        <li class="blk" data-block="trust-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.500" y="13" width="4" height="6" rx="1.500"/><rect x="17.500" y="13" width="4" height="6" rx="1.500"/><path d="M19.500 19c0 2-2.500 2.500-5.500 2.500"/></svg><b data-edit="trust-3-t">خدمة عملاء متوفرة دائمًا</b></li>
+      </ul>
     </div>
-    <div class="tqb rise" id="tqb" style="--i:4"><img data-src="fx/nigella.webp" alt="زهرة الحبة السوداء" decoding="async"><h2 class="h2" data-edit="store-h2">المنتجات</h2><span class="tqb-t" data-edit="tq-sub">من البذرة إلى بابك</span><button type="button" class="backbtn" data-back><span class="bk-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>رجوع</button></div>
+    <div class="tqb rise slim" id="tqb" style="--i:4"><img data-src="fx/nigella.webp" alt="زهرة الحبة السوداء" decoding="async"><h2 class="h2" data-edit="store-h2">المنتجات</h2><span class="tqb-t" data-edit="tq-sub">من البذرة إلى بابك</span><button type="button" class="backbtn" data-back><span class="bk-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>رجوع</button></div>
     <div class="grid" id="grid"></div>
     <div class="foot rise" style="--i:8" id="foot-store"></div>
     <p class="foot tqcred rise" style="--i:9"><span>صورة الزهرة: <a href="https://commons.wikimedia.org/wiki/File:IMG_0502_Nigella_sativa.jpg" target="_blank" rel="noopener">C T Johansson</a>، برخصة <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>، مقصوصة.</span></p>
@@ -1275,9 +1289,15 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
     try{if(eid)fbq('track',ev,data||{},{eventID:eid});else fbq('track',ev,data||{})}catch(e){}
   }
   /* ================= PRODUCT ART ================= */
+  /* صورة المكونات بحسب اسم المنتج، تظهر حتى يضيف صاحب المتجر صورة منتجه */
+  function ingImg(p){
+    var n=String(p.name||''),nig=/حب[ةه]\s+(ال)?(سوداء|بركة)/.test(n),k=/زيتون/.test(n)?'olive':/عسل/.test(n)?(nig?'honeynig':'sidr'):nig?'seeds':'';
+    return k?OFX_BASE+'i_'+k+'.webp':'';
+  }
   function art(p){
     var pc=/^#[0-9a-fA-F]{6}$/.test(p.c)?p.c:'#2a2118';
     if(safeImg(p.img))return '<img src="'+p.img+'" alt="">';
+    var ing=ingImg(p);if(ing)return '<img class="ing" src="'+ing+'" alt="">';
     if(p.shape==='jar')return '<svg viewBox="0 0 90 130" aria-hidden="true"><rect x="22" y="6" width="46" height="16" rx="5" fill="#cfa24a"/><rect x="26" y="20" width="38" height="8" fill="'+pc+'"/><rect x="12" y="26" width="66" height="98" rx="20" fill="'+pc+'"/><rect x="12" y="26" width="66" height="98" rx="20" fill="#fff" fill-opacity=".1"/><rect x="22" y="60" width="46" height="46" rx="6" fill="#f4eedf"/><path d="M45 68c-6 6-9 10-9 14a9 9 0 0 0 18 0c0-4-3-8-9-14Z" fill="#1F4A36"/><rect x="31" y="95" width="28" height="3" rx="1.5" fill="#1F4A36" fill-opacity=".5"/><rect x="19" y="36" width="6" height="72" rx="3" fill="#fff" fill-opacity=".16"/></svg>';
     return '<svg viewBox="0 0 80 130" aria-hidden="true"><rect x="31" y="4" width="18" height="14" rx="3" fill="#cfa24a"/><rect x="34" y="16" width="12" height="14" fill="'+pc+'"/><rect x="14" y="28" width="52" height="96" rx="16" fill="'+pc+'"/><rect x="14" y="28" width="52" height="96" rx="16" fill="#fff" fill-opacity=".08"/><rect x="21" y="58" width="38" height="46" rx="5" fill="#f4eedf"/><path d="M40 66c-5 5-8 9-8 13a8 8 0 0 0 16 0c0-4-3-8-8-13Z" fill="#1F4A36"/><rect x="26" y="92" width="28" height="3" rx="1.5" fill="#1F4A36" fill-opacity=".5"/><rect x="22" y="36" width="6" height="70" rx="3" fill="#fff" fill-opacity=".14"/></svg>';
   }
@@ -1352,7 +1372,7 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
     var g=$('grid');g.innerHTML='';
     S.products.forEach(function(p,i){
       if(!p.visible&&!editing)return;
-      var a=h('a','card glass rise'+(p.visible?'':' ghost')+(safeImg(p.img)?' hasimg':''));a.href='#p-'+encodeURIComponent(p.id);a.style.setProperty('--i',String(6+i));
+      var a=h('a','card glass'+(p.visible?'':' ghost')+(safeImg(p.img)||ingImg(p)?' hasimg':''));a.href='#p-'+encodeURIComponent(p.id);a.style.setProperty('--i',String(6+i));
       var pic=h('div','pic');pic.innerHTML=art(p);
       var body=h('div','body');
       if(p.tag)body.appendChild(h('span','tag',p.tag));
@@ -1366,7 +1386,30 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
       a.appendChild(v);g.appendChild(a);
     });
     if(!g.children.length)g.appendChild(h('p','note','لا توجد منتجات معروضة حاليًا.'));
-    makeFoot($('foot-store'));applyContent();
+    makeFoot($('foot-store'));applyContent();thArm();
+  }
+  /* ظهور البطاقات: خيط ذهبي يرسم الإطار، ثم تنكشف الصورة، ثم يصعد الاسم والسعر */
+  var thSeen={},thIo=null,thCalm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function thArm(){
+    if(thIo)thIo.disconnect();thIo=null;
+    var g=$('grid');if(editing||thCalm||!window.IntersectionObserver||!g.animate||document.body.classList.contains('bk'))return;
+    var n=0,last=0;
+    thIo=new IntersectionObserver(function(es,io){
+      var t=performance.now();if(t-last>500)n=0;last=t;
+      es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.remove('th-w');thSeen[e.target.getAttribute('href')]=1;try{thShow(e.target,n++*180)}catch(x){}});
+    },{threshold:.12});
+    [].forEach.call(g.querySelectorAll('a.card'),function(c){if(thSeen[c.getAttribute('href')])return;c.classList.add('th-w');thIo.observe(c)});
+  }
+  function thShow(c,d){
+    var im=c.querySelector('.pic'),b=c.querySelector('.body'),w=c.offsetWidth,ht=c.offsetHeight,E='cubic-bezier(.22,1,.36,1)',s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    function an(e,k,ms,dl,ez){return e.animate(k,{duration:ms,delay:d+dl,easing:ez||E,fill:'backwards'})}
+    s.setAttribute('class','th-in');s.setAttribute('viewBox','0 0 '+w+' '+ht);s.innerHTML='<rect x="2" y="2" width="'+(w-6)+'" height="'+(ht-6)+'" rx="18" pathLength="1" stroke-dasharray="1"/>';c.appendChild(s);
+    an(c,[{backgroundColor:'rgba(18,35,26,.35)'},{backgroundColor:'rgba(18,35,26,.35)',offset:.5},{backgroundColor:'#12231A'}],1500,0);
+    an(s.firstChild,[{strokeDashoffset:1},{strokeDashoffset:0}],1050,0,'cubic-bezier(.6,0,.3,1)');
+    an(im,[{clipPath:'circle(0% at 50% 42%)'},{clipPath:'circle(85% at 50% 42%)'}],1000,600);
+    if(im.firstChild)an(im.firstChild,[{transform:'scale(1.12)'},{transform:'none'}],1300,600);
+    an(b,[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],650,950);
+    an(s,[{opacity:1},{opacity:0}],900,1500).onfinish=function(){s.remove()};
   }
 
   /* ================= SHOP: PRODUCT PAGE ================= */
@@ -1450,7 +1493,7 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
     if(others.length){
       rel.appendChild(dedit(h('h2','h2','منتجات أخرى'),'rel-h'));var rg=h('div','grid');rg.style.marginTop='12px';
       others.forEach(function(z,k){
-        var x=z[0],a=h('a','card glass');a.href='#p-'+encodeURIComponent(x.id);
+        var x=z[0],a=h('a','card glass'+(safeImg(x.img)||ingImg(x)?' hasimg':''));a.href='#p-'+encodeURIComponent(x.id);
         var pc=h('div','pic');pc.innerHTML=art(x);var bd=h('div','body');bd.appendChild(h('h3',null,x.name));
         var rw=h('div','row');rw.appendChild(h('span','price',fmt(x.price)));rw.appendChild(h('span','cue','عرض المنتج ←'));bd.appendChild(rw);a.appendChild(pc);a.appendChild(bd);rg.appendChild(a);
       });
@@ -1825,8 +1868,26 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
 
   /* ---- 2) عنوان المنتجات: خط ذهبي يرسم الزهرة ثم تصير صورة. يتجدد كلما دخل الزائر الصفحة، إلا عند الرجوع من منتج ---- */
   var tqTitle=(function(){
-    var box=$('tqb'),im=box.querySelector('img'),ti=box.querySelector('.h2'),su=box.querySelector('.tqb-t'),stop=null,cv=null,tm=0,run=0,hush=null;
-    function still(){run++;clearTimeout(tm);if(stop)stop();stop=null;if(hush)hush();hush=null;if(cv){cv.remove();cv=null;forestDuck(false)}box.classList.remove('pre');ti.style.opacity=ti.style.transform=su.style.opacity=su.style.transform=''}
+    var box=$('tqb'),im=box.querySelector('img'),ti=box.querySelector('.h2'),su=box.querySelector('.tqb-t'),stop=null,cv=null,tm=0,run=0,hush=null,shr=null;
+    function still(tall){run++;if(shr)shr();clearTimeout(tm);if(stop)stop();stop=null;if(hush)hush();hush=null;if(cv){cv.remove();cv=null;forestDuck(false)}box.classList.remove('pre');ti.style.opacity=ti.style.transform=su.style.opacity=su.style.transform='';if(!tall)box.classList.add('slim')}
+    /* المكان النهائي يُحجز فورا، ثم تتحرك العناصر إليه بالتحويل فقط حتى تبقى الحركة ناعمة */
+    function shrink(){
+      var v=$('v-store'),ps=[ti,su,box.querySelector('.backbtn')],h0=box.offsetHeight,below=box.getBoundingClientRect().bottom>70;
+      function at(){return ps.map(function(e){var q=e.getBoundingClientRect();return[q.right,q.top]})}
+      var a=at();box.classList.add('slim');var d=h0-box.offsetHeight,org=im.style.transformOrigin.split(' ');
+      function fin(){im.style.transformOrigin=org[0]+' '+(parseFloat(org[1])-d*.45)+'px'}
+      if(!box.animate||editing||d<=0){fin();return}
+      if(!below){v.scrollTop-=d;fin();return}
+      box.style.height=h0+'px';box.style.marginBottom=-d+'px';
+      var b=at(),L=[],o={duration:1150,easing:'cubic-bezier(.65,0,.2,1)',fill:'both'},n=box.nextElementSibling;
+      function go(e,x,y){L.push(e.animate([x,y],o))}
+      go(box,{clipPath:'inset(0 0 0 0 round 20px)'},{clipPath:'inset(0 0 '+d+'px 0 round 20px)'});
+      go(im,{transform:'scale(1.04)'},{transform:'translateY('+-d*.45+'px) scale(1.04)'});
+      ps.forEach(function(e,i){go(e,{transform:'translate('+(a[i][0]-b[i][0])+'px,'+(a[i][1]-b[i][1])+'px)'},{transform:'none'})});
+      for(;n;n=n.nextElementSibling)go(n,{transform:'translateY('+d+'px)'},{transform:'none'});
+      shr=function(){shr=null;box.style.height=box.style.marginBottom='';fin();L.forEach(function(x){x.cancel()})};
+      L[0].onfinish=function(){if(shr)shr()};
+    }
     function img(){return new Promise(function(y,n){if(!im.getAttribute('src'))im.src=im.getAttribute('data-src');if(im.complete&&im.naturalWidth)return y();im.addEventListener('load',function(){y()},{once:true});im.addEventListener('error',n,{once:true})})}
     function draw(LN){
       var W=box.clientWidth,H=box.clientHeight,NW=im.naturalWidth,NH=im.naturalHeight;if(!W||!H||!NW)throw 0;
@@ -1861,20 +1922,20 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
           if(qq>0){g.strokeStyle='rgba(240,196,106,'+.7*(1-qq)+')';g.lineWidth=1.2;g.beginPath();g.ellipse(rx,H-8,46*tqO3(qq),9*tqO3(qq),0,0,7);g.stroke()}}
         var da=tqP(t,2.4,.8)*(1-tqP(t,4.2,1));if(da>0)du.forEach(function(d){var y=(d[1]-t*9*(.4+d[2])+H*4)%H;g.fillStyle='rgba(255,226,150,'+da*(.12+.4*d[2])*(.6+.4*Math.sin(t*2+d[3]))+')';g.beginPath();g.arc(d[0]+Math.sin(t+d[3])*5,y,.5+d[2]*1.1,0,7);g.fill()});
         var a=tqO5(tqP(t,2.5,.8)),c=tqO5(tqP(t,2.8,.8));ti.style.opacity=a;ti.style.transform='translateY('+(1-a)*26+'px)';su.style.opacity=c;su.style.transform='translateY('+(1-c)*14+'px)';
-        if(t>=5.25){hush=null;still();return false}
+        if(t>=4.9){hush=null;still(true);shrink();return false}
       });
     }
     return{
       enter:function(from){
         still();im.style.transform='';
         if(tqReduce||editing||document.hidden||from==='product'){img().catch(function(){im.style.display='none'});return}
-        box.classList.add('pre');tqSnd.load(['o_fall','p_line','p_photo','o_logo']);
+        box.classList.remove('slim');box.classList.add('pre');tqSnd.load(['o_fall','p_line','p_photo','o_logo']);
         var me=run,t0=performance.now();tm=setTimeout(function(){if(me===run)still()},3500);
         Promise.all([img(),fetch(OFX_BASE+'nigella.json').then(function(r){if(!r.ok)throw 0;return r.json()}),tqSnd.ready(['o_fall','p_line','p_photo','o_logo'],2200)]).then(function(v){
           setTimeout(function(){if(me!==run||bg.view!=='store')return;clearTimeout(tm);try{draw(v[1])}catch(e){still()}},Math.max(0,450-(performance.now()-t0)));
         }).catch(function(){if(me!==run)return;still();if(!im.naturalWidth)im.style.display='none'});
       },
-      leave:function(){if(stop||tm)still()}
+      leave:function(){still()}
     };
   })();
   /* ================= INTRO (auto, no click) ================= */
@@ -2077,6 +2138,7 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
     bg.active=true;bg.view=r.view;bg.focus=r.view==='home'?0:1;
     document.body.setAttribute('data-view',r.view);
     var vp=$('v-product');if(r.view==='product'&&vp.classList.contains('on')){vp.classList.remove('on');void vp.offsetWidth}
+    if(r.view==='store'&&!bk)thSeen={};
     if(r.view==='store'){var gk=JSON.stringify([S.products,S.content,S.settings]);if(!bk||gk!==rtGrid||!$('grid').children.length)renderStore();rtGrid=gk}
     if(r.view==='product')renderProduct(r.i);
     [['home','v-home'],['store','v-store'],['product','v-product']].forEach(function(x){$(x[1]).classList.toggle('on',x[0]===r.view)});
