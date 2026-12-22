@@ -517,6 +517,20 @@ body.bk #v-store.on .tk{animation:none;opacity:1}
 .blk2>.bx-gold{background:linear-gradient(160deg,rgba(240,196,106,.14),rgba(11,26,16,.1)),rgba(11,26,16,.72)}
 .blk2>.bx-green{background:linear-gradient(160deg,rgba(165,204,132,.13),rgba(11,26,16,.1)),rgba(11,26,16,.72)}
 .blk2 .bx-s,.blk2 .fa{color:#E3E8D8}
+/* ===== دخول المنتج من رابط الإعلان: البرطمان يدور فوق مكانه الفارغ في الصورة ثم ينزل إليه ===== */
+.pi{position:fixed;inset:0;z-index:40;touch-action:none}
+.pi canvas{position:absolute;inset:0;width:100%;height:100%}
+.pi .tqo-x{color:#F2F4EA;background:rgba(9,18,12,.55)}
+.pi-n{position:absolute;left:16px;right:16px;bottom:17%;text-align:center;font-family:var(--f-display);font-weight:700;font-size:clamp(25px,7vw,40px);line-height:1.4;color:#F2F4EA;text-shadow:0 2px 18px rgba(5,12,8,.95),0 0 4px rgba(5,12,8,.7);opacity:0;transform:translateY(14px);transition:opacity .5s,transform .6s var(--ease)}
+.pi-n.on{opacity:1;transform:none}
+body.pi-on .top,body.pi-on .buybar{opacity:0;pointer-events:none}
+body .top,body .buybar{transition:opacity .4s}
+body.pi-on #v-product .rise{opacity:0!important;transform:translateY(26px)!important;transition:none!important}
+body.pi-land #v-product .ppic.rise{opacity:var(--pi-o,1)!important;transform:none!important;transition:none!important}
+.pi-plate{position:absolute;inset:0;z-index:3;background-size:cover;background-position:center}
+body.pi-on .gal-dots,body.pi-on .gal-nav{opacity:0!important}
+/* صفحة المتجر تختفي بسرعة عند فتح منتج، ولا تبقى عالقة خلفه */
+#v-store{transition:opacity .2s ease,visibility 0s linear .2s}#v-store:not(.on){opacity:0}#v-store.on{transition:none}
 </style>
 </head>
 <body class="booting" data-area="shop" data-view="home">
@@ -2121,6 +2135,60 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
     btGo=setTimeout(function(){btGo=0;location.hash=to;setTimeout(function(){s.remove()},600)},430);
   });
   addEventListener('hashchange',function(){clearTimeout(btGo);btGo=0});
+  /* ================= فتح المنتج من المتجر أو من رابط الإعلان: يدور فوق مكانه الفارغ ثم ينزل ويستقر فيه ================= */
+  /* لكل منتج: ملف اللقطات، ومكان البرطمان داخل الصورة الرئيسية (نسبة من ضلعها) */
+  var PI_SPIN={'p1797951255600':{src:'spin-relax.webp',plate:'plate-relax.jpg',n:24,cols:6,w:380,h:392,box:[14.07,14.07,351.85,363.58],at:[.24167,.37083,.53333,.55]}};
+  var piBusy=false,piPre=[];
+  /* نجهز اللقطات والزائر في المتجر، حتى تبدأ الحركة فور الضغط */
+  function piLoad(){
+    if(piPre.length||tqReduce||editing||(navigator.connection&&navigator.connection.saveData))return;
+    S.products.forEach(function(p){var c=p.visible&&PI_SPIN[p.id];if(c)[c.src,c.plate].forEach(function(f){var i=new Image();i.src=OFX_BASE+f;piPre.push(i)})});
+  }
+  function piStart(p,inStore){
+    var c=PI_SPIN[p.id],pic=document.querySelector('#pbox .ppic'),im=pic&&pic.querySelector('.gal img');
+    if(!c||!im||tqReduce||editing||document.hidden||piBusy)return;
+    piBusy=tqOpen.busy=true;tqOpen.start=function(){};document.body.classList.add('pi-on');
+    var ov=h('div','pi'),cv=h('canvas'),x=h('button','tqo-x','تخطَّ'),nm=h('div','pi-n',p.name),sh=new Image(),bg=new Image(),pl=h('div','pi-plate'),done=false,stop=null,g;
+    x.type='button';ov.appendChild(cv);ov.appendChild(nm);ov.appendChild(x);document.body.appendChild(ov);
+    function end(){
+      if(done)return;done=true;clearTimeout(guard);if(stop)stop();removeEventListener('hashchange',end);
+      first();pl.remove();pic.style.removeProperty('--pi-o');document.body.classList.remove('pi-on','pi-land');ov.remove();piBusy=tqOpen.busy=false;
+      tqOpen.after.splice(0).forEach(function(f){setTimeout(f,60)});
+    }
+    /* المعرض يبقى على الصورة الأولى حتى ينتهي الدخول */
+    function first(){var d0=pic.querySelector('.gal-dots button');if(d0)d0.click()}
+    var guard=setTimeout(end,inStore?1300:2600);x.onclick=end;ov.onclick=end;addEventListener('hashchange',end);
+    function ready(i){return i.decode?i.decode():new Promise(function(y,n){if(i.complete&&i.naturalWidth)y();else{i.onload=y;i.onerror=n}})}
+    sh.src=OFX_BASE+c.src;bg.src=OFX_BASE+c.plate;
+    Promise.all([ready(sh),ready(bg),ready(im)]).then(function(){if(done)return;clearTimeout(guard);guard=setTimeout(end,7000);first();run()}).catch(end);
+    function run(){
+      var W=innerWidth,H=innerHeight,d=Math.min(2,window.devicePixelRatio||1);cv.width=W*d;cv.height=H*d;g=cv.getContext('2d');g.scale(d,d);
+      /* نقيس مكان الصورة النهائي بلا إزاحة الظهور */
+      document.body.classList.add('pi-land');var r=pic.getBoundingClientRect();document.body.classList.remove('pi-land');
+      var q=Math.max(r.width/im.naturalWidth,r.height/im.naturalHeight),iw=im.naturalWidth*q,ih=im.naturalHeight*q,ix=r.left+(r.width-iw)/2,iy=r.top+(r.height-ih)/2;
+      var tw=c.at[2]*iw,tx=ix+c.at[0]*iw+tw/2,ty=iy+(c.at[1]+c.at[3])*ih,th=tw*c.box[3]/c.box[2],hw=tw*1.22,hy=ty-th*.62;
+      /* الصورة أولا بلا برطمان: مكانه فارغ ينتظره */
+      pl.style.backgroundImage='url("'+bg.src+'")';pic.querySelector('.gal').appendChild(pl);pic.style.setProperty('--pi-o',0);document.body.classList.add('pi-land');
+      setTimeout(function(){nm.classList.add('on')},420);
+      stop=tqLoop(function(t){
+        g.clearRect(0,0,W,H);
+        var a=tqP(t,.15,.75),m=tqP(t,1.75,.8),dn=m*m*(3-2*m),op=tqP(t,.15,.3),out=tqP(t,2.78,.25),bob=Math.sin(t*2.6)*4*(1-dn);
+        var w=tqL(hw,tw,dn),by=tqL(hy-(1-tqO5(a))*th*1.1+bob,ty,dn);
+        pic.style.setProperty('--pi-o',tqP(t,0,.35));pl.style.opacity=1-tqP(t,2.5,.26);
+        /* يدور قليلا ويهدأ وهو ينزل */
+        var fr=(c.n-1)*(1-Math.pow(1-tqP(t,.15,2.25),1.9)),f=Math.floor(fr),fk=tqC((fr-f-.2)/.6);fk=fk*fk*(3-2*fk);
+        /* ظل على الأرض يشتد كلما اقترب */
+        var so=op*(.22+.55*dn)*(1-tqP(t,2.5,.26)),sw=w*tqL(.72,.56,dn);
+        g.save();g.beginPath();g.rect(r.left,r.top,r.width,r.height);g.clip();g.globalAlpha=so;g.translate(tx+w*.03,ty-th*.1);g.scale(1,.3);var e=g.createRadialGradient(0,0,0,0,0,sw);e.addColorStop(0,'rgba(10,16,5,.95)');e.addColorStop(tqL(.35,.78,dn),'rgba(10,16,5,.6)');e.addColorStop(1,'rgba(10,16,5,0)');g.fillStyle=e;g.beginPath();g.arc(0,0,sw,0,7);g.fill();g.restore();
+        if(t>1.7)nm.classList.remove('on');
+        var k=w/c.box[2];
+        /* لقطتان متتاليتان تذوب إحداهما في الأخرى حتى يكون الدوران ناعما بلا قفزات */
+        function shot(n,al){if(n>c.n-1||al<=0)return;g.globalAlpha=al;g.drawImage(sh,n%c.cols*c.w,Math.floor(n/c.cols)*c.h,c.w,c.h,tx-(c.box[0]+c.box[2]/2)*k,by-(c.box[1]+c.box[3])*k,c.w*k,c.h*k)}
+        g.save();shot(f,op*(1-out));shot(f+1,op*(1-out)*fk);g.restore();
+        if(out>=1){end();return false}
+      });
+    }
+  }
   function parse(){
     var x=(location.hash||'').replace('#','');
     var p=/^p-(.+)$/.exec(x);if(p){var v=p[1];try{v=decodeURIComponent(v)}catch(e){}var ix=-1;S.products.forEach(function(q,k){if(q.id===v)ix=k});if(ix<0&&/^\d+$/.test(v))ix=+v;return {view:'product',i:ix}}
@@ -2145,7 +2213,7 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
     hoverOff();$('v-'+r.view).scrollTop=bk?rtTop:0;if(bk)document.body.classList.toggle('scrolled',$('v-store').scrollTop>30);if(r.view==='home')introRun();else{introStop();document.body.classList.add('intro-gone')}if(r.view==='store')tqTitle.enter(rtPrev);else tqTitle.leave();shArm();
     var pn=r.view==='product'&&S.products[r.i]?S.products[r.i].name:(r.view==='store'?'المتجر':'الرئيسية');
     document.title=S.settings.storeName+' · '+pn;
-    pixelEv('PageView','#'+(location.hash.replace('#','')||'home'));rtPrev=r.view;
+    pixelEv('PageView','#'+(location.hash.replace('#','')||'home'));if(r.view==='product'&&S.products[r.i])piStart(S.products[r.i],rtPrev!==null);if(r.view==='store')setTimeout(piLoad,1200);rtPrev=r.view;
   }
   addEventListener('hashchange',route);
   /* زر الرجوع */
@@ -2247,7 +2315,7 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
       if(!cached){applyContent();route();bootDone();return}
       var r=parse();applyTheme();applyContent();
       if(r.view==='store')renderStore();
-      else if(r.view==='product'&&!formDirty())renderProduct(r.i,true);
+      else if(r.view==='product'&&!formDirty())tqOpen.free(function(){var r2=parse();if(r2.view==='product'&&!formDirty())renderProduct(r2.i,true)});
     }
     function slow(){ldT=setTimeout(function(){ldWait('الاتصال بطيء قليلًا… ما زلنا نحمّل المتجر.')},8000)}
     function onFail(){if(cached)return;clearTimeout(ldT);ldWait('تعذّر تحميل المنتجات. تحقق من الاتصال ثم اضغط «أعد المحاولة».')}
