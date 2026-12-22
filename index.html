@@ -1673,7 +1673,7 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
   /* ================= ROUTER (store only) ================= */
   /* ================= افتتاحية البذور + عنوان «المنتجات» بالخط الذهبي ================= */
   /* المهلة قبل إعادة العرض على الجهاز نفسه */
-  var TQ_OPEN_EVERY=36e5,TQ_TITLE_EVERY=864e5;
+  var TQ_OPEN_EVERY=36e5;
   var tqReduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   function tqDue(k,every){try{var v=+localStorage.getItem(k)||0,n=Date.now();return !v||n-v>every||v>n+6e4}catch(e){return false}}
   /* تحديث الصفحة بطلب الزائر، لا إعادة تحميل المتصفح لصفحة أفرغها من الذاكرة */
@@ -1823,9 +1823,9 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
     function x_hide(){x.style.display='none';var m=ov.querySelector('.tqo-s');if(m)m.remove();ov.style.pointerEvents='none'}
   })();
 
-  /* ---- 2) عنوان المنتجات: خط ذهبي يرسم الزهرة ثم تصير صورة ---- */
+  /* ---- 2) عنوان المنتجات: خط ذهبي يرسم الزهرة ثم تصير صورة. يتجدد كلما دخل الزائر الصفحة، إلا عند الرجوع من منتج ---- */
   var tqTitle=(function(){
-    var box=$('tqb'),im=box.querySelector('img'),ti=box.querySelector('.h2'),su=box.querySelector('.tqb-t'),stop=null,cv=null,tm=0,run=0,hush=null,fresh=location.hash==='#store';
+    var box=$('tqb'),im=box.querySelector('img'),ti=box.querySelector('.h2'),su=box.querySelector('.tqb-t'),stop=null,cv=null,tm=0,run=0,hush=null;
     function still(){run++;clearTimeout(tm);if(stop)stop();stop=null;if(hush)hush();hush=null;if(cv){cv.remove();cv=null;forestDuck(false)}box.classList.remove('pre');ti.style.opacity=ti.style.transform=su.style.opacity=su.style.transform=''}
     function img(){return new Promise(function(y,n){if(!im.getAttribute('src'))im.src=im.getAttribute('data-src');if(im.complete&&im.naturalWidth)return y();im.addEventListener('load',function(){y()},{once:true});im.addEventListener('error',n,{once:true})})}
     function draw(LN){
@@ -1867,12 +1867,11 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
     return{
       enter:function(from){
         still();im.style.transform='';
-        var again=fresh&&tqReload();fresh=false;
-        if(tqReduce||editing||document.hidden||from==='product'||!(again||tqDue('tq-title',TQ_TITLE_EVERY))){img().catch(function(){im.style.display='none'});return}
+        if(tqReduce||editing||document.hidden||from==='product'){img().catch(function(){im.style.display='none'});return}
         box.classList.add('pre');tqSnd.load(['o_fall','p_line','p_photo','o_logo']);
         var me=run,t0=performance.now();tm=setTimeout(function(){if(me===run)still()},3500);
         Promise.all([img(),fetch(OFX_BASE+'nigella.json').then(function(r){if(!r.ok)throw 0;return r.json()}),tqSnd.ready(['o_fall','p_line','p_photo','o_logo'],2200)]).then(function(v){
-          setTimeout(function(){if(me!==run||bg.view!=='store')return;clearTimeout(tm);try{draw(v[1]);tqMark('tq-title')}catch(e){still()}},Math.max(0,450-(performance.now()-t0)));
+          setTimeout(function(){if(me!==run||bg.view!=='store')return;clearTimeout(tm);try{draw(v[1])}catch(e){still()}},Math.max(0,450-(performance.now()-t0)));
         }).catch(function(){if(me!==run)return;still();if(!im.naturalWidth)im.style.display='none'});
       },
       leave:function(){if(stop||tm)still()}
