@@ -472,7 +472,7 @@ body.typing .buybar{opacity:0;translate:0 140%;pointer-events:none}
 .tqb.slim{aspect-ratio:auto;height:var(--th)}.tqb.slim::before{opacity:1}
 .tqb.slim .h2{top:8px;bottom:auto}.tqb.slim .tqb-t{left:auto;right:18px;bottom:auto;top:calc(var(--tf) + 12px)}.tqb.slim .backbtn{top:calc(var(--th)/2 - 22px)}
 .tqb.pre img,.tqb.pre .h2,.tqb.pre .tqb-t{opacity:0}
-.tqcred{font-size:12px;opacity:.8}
+.tqcred{position:absolute;z-index:3;left:6px;bottom:0;padding:2px 10px;font-size:12px;line-height:1.5;color:var(--ink);opacity:.6}
 /* ===== حركات الأزرار (22 ديسمبر) ===== */
 .backbtn{display:inline-flex;align-items:center;gap:8px}
 .bk-a{display:inline-grid;width:20px;height:20px}
@@ -554,10 +554,8 @@ body.bk #v-store.on .tk{animation:none;opacity:1}
         <li class="blk" data-block="trust-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.500" y="13" width="4" height="6" rx="1.500"/><rect x="17.500" y="13" width="4" height="6" rx="1.500"/><path d="M19.500 19c0 2-2.500 2.500-5.500 2.500"/></svg><b data-edit="trust-3-t">خدمة عملاء متوفرة دائمًا</b></li>
       </ul>
     </div>
-    <div class="tqb rise slim" id="tqb" style="--i:4"><img data-src="fx/nigella.webp" alt="زهرة الحبة السوداء" decoding="async"><h2 class="h2" data-edit="store-h2">المنتجات</h2><span class="tqb-t" data-edit="tq-sub">من البذرة إلى بابك</span><button type="button" class="backbtn" data-back><span class="bk-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>رجوع</button></div>
+    <div class="tqb rise slim" id="tqb" style="--i:4"><img data-src="fx/nigella.webp" alt="زهرة الحبة السوداء" decoding="async"><h2 class="h2" data-edit="store-h2">المنتجات</h2><span class="tqb-t" data-edit="tq-sub">من البذرة إلى بابك</span><button type="button" class="backbtn" data-back><span class="bk-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>رجوع</button><a class="tqcred" href="credits.html" aria-label="حقوق صورة الزهرة">©</a></div>
     <div class="grid" id="grid"></div>
-    <div class="foot rise" style="--i:8" id="foot-store"></div>
-    <p class="foot tqcred rise" style="--i:9"><span>صورة الزهرة: <a href="https://commons.wikimedia.org/wiki/File:IMG_0502_Nigella_sativa.jpg" target="_blank" rel="noopener">C T Johansson</a>، برخصة <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>، مقصوصة.</span></p>
   </div>
 </section>
 
@@ -1386,7 +1384,7 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
       a.appendChild(v);g.appendChild(a);
     });
     if(!g.children.length)g.appendChild(h('p','note','لا توجد منتجات معروضة حاليًا.'));
-    makeFoot($('foot-store'));applyContent();thArm();
+    applyContent();thArm();
   }
   /* ظهور البطاقات: خيط ذهبي يرسم الإطار، ثم تنكشف الصورة، ثم يصعد الاسم والسعر */
   var thSeen={},thIo=null,thCalm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
