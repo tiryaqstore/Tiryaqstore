@@ -369,12 +369,11 @@ fieldset.fs{border:0;padding:0;margin:0;min-width:0}fieldset.fs legend{padding:0
 /* الحلقة ثلاثية الأبعاد */
 .ofx-scene{position:absolute;left:0;right:0;top:50%;height:0;perspective:1100px;perspective-origin:50% 0;z-index:8;cursor:grab;touch-action:pan-y}
 .ofx-ring3{position:absolute;left:50%;top:0;width:0;height:0;transform-style:preserve-3d;will-change:transform}
-.ofx-cw{position:absolute;left:calc(var(--cw)/-2);top:calc(min(480px,66vh)/-2 - 14px);width:var(--cw);height:min(480px,66vh);transform-style:preserve-3d}
+.ofx-cw{transform-origin:50% 108%;position:absolute;left:calc(var(--cw)/-2);top:calc(min(480px,66vh)/-2 - 14px);width:var(--cw);height:min(480px,66vh);transform-style:preserve-3d}
 .ofx-flip{position:absolute;inset:0;transform-style:preserve-3d}
 .ofx-tl{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
-.ofx-glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(60% 50% at var(--gx,50%) var(--gy,50%),rgba(255,240,205,.32),rgba(255,240,205,0) 70%);transform:translateZ(1px)}
 .ofx-face{position:absolute;inset:0;border-radius:22px;font-family:'IBM Plex Sans Arabic',Cairo,Almarai,Tahoma,sans-serif;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;color:#F4ECE1;text-align:center;
-  background:linear-gradient(165deg,rgba(38,82,50,.97),rgba(16,36,22,.98));border:1px solid rgba(232,155,31,.55);box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+  background:linear-gradient(165deg,#26522f,#102416);border:1px solid rgba(232,155,31,.55);box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
 .ofx-face::before{content:"";position:absolute;inset:6px;border-radius:17px;border:1px solid rgba(246,213,138,.2);pointer-events:none}
 .ofx-front{display:flex;flex-direction:column;padding:16px 16px 18px;overflow:visible;transform-style:preserve-3d}
 .ofx-front .ofx-c{transform-style:preserve-3d}
@@ -488,6 +487,12 @@ body.bk #v-product{transition:none}
 body.bk #v-product .rise{transition:none}
 body.bk #v-store.on .rise{transition-duration:.24s;transition-delay:0s}
 body.bk #v-store.on .tk{animation:none;opacity:1}
+/* وضوح نصوص الأقسام السفلية فوق الخلفية الفاتحة */
+.blk2>.h2,.blk2 .faq-h{color:#fff;text-shadow:0 1px 3px rgba(5,14,8,.95),0 0 14px rgba(5,14,8,.8),0 2px 30px rgba(5,14,8,.7)}
+.blk2>.pblk,.blk2 .fq,.blk2>.bx{background-color:rgba(11,26,16,.66);color:#F2F4EA}
+.blk2>.bx-gold{background:linear-gradient(160deg,rgba(240,196,106,.14),rgba(11,26,16,.1)),rgba(11,26,16,.72)}
+.blk2>.bx-green{background:linear-gradient(160deg,rgba(165,204,132,.13),rgba(11,26,16,.1)),rgba(11,26,16,.72)}
+.blk2 .bx-s,.blk2 .fa{color:#E3E8D8}
 </style>
 </head>
 <body class="booting" data-area="shop" data-view="home">
@@ -548,7 +553,7 @@ body.bk #v-store.on .tk{animation:none;opacity:1}
 <script>/* يبدأ تحميل المنتجات والإعدادات فورًا دون انتظار three.js. يجب أن يطابق الرابط ثابت API_URL أدناه */
 window.__API='https://script.google.com/macros/s/AKfycbwPCEJsMBt_wf7aPvWNv7_NB6WM_sfd73gtz9FgcHeTExTQ6otRp4EM1oGhPb_bLq29xA/exec';
 /* نسخة احتياطية من الكتالوج تُعرض فورًا لأول زائر، ثم تُستبدل تلقائيًا بالبيانات الحية من Google Sheets */
-window.__CAT0={"ok":true,"count":4,"content":{"texts":{},"hidden":{}},"theme":{},"settings":{"storeName":"ترياق","phone":"","whatsapp":"","upsell":true},"delivery":{"freeOver":8000,"rates":{"n_home":600,"n_desk":400,"s_home":900,"s_desk":700},"r":{"1":[1450,970],"2":[800,570],"3":[950,670],"4":[850,570],"5":[850,570],"6":[800,570],"7":[950,620],"8":[1000,720],"9":[800,570],"10":[800,570],"11":[1650,1170],"12":[900,570],"13":[850,570],"14":[650,570],"15":[800,570],"16":[600,520],"17":[950,620],"18":[800,570],"19":[800,570],"20":[500,420],"21":[800,570],"22":[600,570],"23":[800,570],"24":[800,570],"25":[800,570],"26":[800,570],"27":[800,570],"28":[850,620],"29":[600,570],"30":[1000,720],"31":[800,570],"32":[1400,720],"33":[0,0],"34":[800,570],"35":[800,570],"36":[850,570],"37":[0,0],"38":[850,570],"39":[950,720],"40":[800,570],"41":[800,570],"42":[800,570],"43":[800,570],"44":[800,570],"45":[800,670],"46":[800,570],"47":[950,670],"48":[800,570],"49":[1550,0],"50":[0,0],"51":[1000,620],"52":[1300,970],"53":[1700,0],"54":[1700,0],"55":[950,620],"56":[0,0],"57":[1000,0],"58":[1000,0]},"promo":{"cut":{"on":false,"amt":0},"qty":{"on":false,"q":2},"over":{"on":true,"amt":8000}},"carrier":"ZR Express"},"pixel":{"id":"","events":{"PageView":true,"ViewContent":true,"InitiateCheckout":true,"Purchase":true}},"products":[{"id":"nigella","name":"زيت الحبة السوداء","meta":"عصرة باردة · 250 مل","price":2200,"old":2600,"tag":"الأكثر طلبًا","c":"#2a2118","shape":"bottle","stock":99999,"visible":true,"desc":"زيت حبة سوداء بالعصر البارد، مكمّل غذائي طبيعي بلا إضافات ولا مواد حافظة.","features":["عصر بارد","عبوة زجاجية داكنة 250 مل","بدون إضافات","تاريخ الصلاحية مكتوب على العبوة","جيدة في فترة الزكام"],"img":"https://lh3.googleusercontent.com/d/10QKhar2qWJfj7P6R6JeK_t5xlXEcF0Tw","imgs":["https://lh3.googleusercontent.com/d/10QKhar2qWJfj7P6R6JeK_t5xlXEcF0Tw","https://lh3.googleusercontent.com/d/1vCQN_3wXGlDtTSqZwN7d2vYMbPtB4olp","https://lh3.googleusercontent.com/d/12K6kSDLuRgB4CTUGSl6yhYP1sMq00fOT"],"blocks":[{"t":"img","w":100,"a":"c","v":"https://lh3.googleusercontent.com/d/1G0LYeZanRZSgtjY8__dIIYGV0xDkUNvc","h":0},{"t":"btn","w":100,"a":"c","v":"اطلب الآن","fs":38,"u":"@order"},{"t":"faq","w":50,"a":"r","v":"أسئلة شائعة","k":"card","items":[{"q":"هل الدفع عند الاستلام؟","a":"نعم، تدفع المبلغ للمندوب عند استلام طلبك."},{"q":"كيف تتأكدون من طلبي؟","a":"نتصل بك هاتفيًا لتأكيد الطلب قبل شحنه."},{"q":"هل المنتج طبيعي؟","a":"مية مية"}]},{"t":"faq","w":50,"a":"r","v":"","k":"card","items":[{"q":"هل الدفع عند الاستلام؟","a":"نعم، تدفع المبلغ للمندوب عند استلام طلبك."},{"q":"كيف تتأكدون من طلبي؟","a":"نتصل بك هاتفيًا لتأكيد الطلب قبل شحنه."},{"q":"هل الدفع عند الاستلام؟","a":"نعم، تدفع المبلغ للمندوب عند استلام طلبك."}]},{"t":"box","w":100,"a":"r","k":"info","v":"نتصل بك لتأكيد الطلب","s":"يتصل بك فريقنا لتأكيد طلبك قبل الشحن.","ic":"📞","st":"plain"},{"t":"box","w":100,"a":"r","k":"info","v":"توصيل إلى 58 ولاية","s":"إلى باب منزلك أو إلى مكتب شركة التوصيل.","ic":"🚚","st":"gold"},{"t":"box","w":100,"a":"r","k":"info","v":"الدفع عند الاستلام","s":"لا تدفع شيئًا قبل أن يصلك طلبك.","ic":"💵","st":"green"}],"offer":{"off":true,"tiers":[],"fs":0,"end":""},"i":0},{"id":"sidr","name":"عسل السدر","meta":"عسل طبيعي · 500 غ","price":6500,"old":0,"tag":"","c":"#a9690f","shape":"jar","stock":99999,"visible":true,"desc":"عسل سدر طبيعي من مناحل محلية، يُعبّأ في جرة زجاجية محكمة الإغلاق.","features":["عسل طبيعي","جرة 500 غ","من مناحل محلية"],"img":"","imgs":[],"blocks":[],"offer":{"off":false,"tiers":[{"q":2,"p":10}],"fs":0,"end":""},"i":1},{"id":"olive","name":"زيت زيتون بكر ممتاز","meta":"من معصرة محلية · 1 لتر","price":1800,"old":0,"tag":"","c":"#5d6b1d","shape":"bottle","stock":99999,"visible":true,"desc":"زيت زيتون بكر ممتاز من معصرة محلية، مناسب للطبخ والتتبيل.","features":["بكر ممتاز","من معصرة محلية","عبوة 1 لتر"],"img":"","imgs":[],"blocks":[],"offer":{"off":false,"tiers":[{"q":2,"p":10}],"fs":0,"end":""},"i":2},{"id":"honeynig","name":"عسل بالحبة السوداء","meta":"خلطة جاهزة · 350 غ","price":3200,"old":0,"tag":"","c":"#6b3d12","shape":"jar","stock":99999,"visible":true,"desc":"خلطة جاهزة من العسل الطبيعي والحبة السوداء المطحونة.","features":["خلطة جاهزة","جرة 350 غ","بدون سكر مضاف"],"img":"","imgs":[],"blocks":[],"offer":{"off":false,"tiers":[{"q":2,"p":10}],"fs":0,"end":""},"i":3}]};try{window.__catP=fetch(window.__API+'?action=catalog').then(function(r){return r.json()}).catch(function(){return null})}catch(e){}
+window.__CAT0={"ok":true,"count":5,"content":{"texts":{},"hidden":{}},"theme":{},"settings":{"storeName":"ترياق","phone":"","whatsapp":"","upsell":true},"delivery":{"freeOver":8000,"rates":{"n_home":600,"n_desk":400,"s_home":900,"s_desk":700},"r":{"1":[1450,970],"2":[800,570],"3":[950,670],"4":[850,570],"5":[850,570],"6":[800,570],"7":[950,620],"8":[1000,720],"9":[800,570],"10":[800,570],"11":[1650,1170],"12":[900,570],"13":[850,570],"14":[650,570],"15":[800,570],"16":[600,520],"17":[950,620],"18":[800,570],"19":[800,570],"20":[500,420],"21":[800,570],"22":[600,570],"23":[800,570],"24":[800,570],"25":[800,570],"26":[800,570],"27":[800,570],"28":[850,620],"29":[600,570],"30":[1000,720],"31":[800,570],"32":[1400,720],"33":[0,0],"34":[800,570],"35":[800,570],"36":[850,570],"37":[0,0],"38":[850,570],"39":[950,720],"40":[800,570],"41":[800,570],"42":[800,570],"43":[800,570],"44":[800,570],"45":[800,670],"46":[800,570],"47":[950,670],"48":[800,570],"49":[1550,0],"50":[0,0],"51":[1000,620],"52":[1300,970],"53":[1700,0],"54":[1700,0],"55":[950,620],"56":[0,0],"57":[1000,0],"58":[1000,0]},"promo":{"cut":{"on":false,"amt":0},"qty":{"on":false,"q":2},"over":{"on":true,"amt":8000}},"carrier":"ZR Express"},"pixel":{"id":"","events":{"PageView":true,"ViewContent":true,"InitiateCheckout":true,"Purchase":true}},"products":[{"id":"nigella","name":"زيت الحبة السوداء","meta":"عصرة باردة · 250 مل","price":2200,"old":2600,"tag":"الأكثر طلبًا","c":"#2a2118","shape":"bottle","stock":99999,"visible":true,"desc":"زيت حبة سوداء بالعصر البارد، مكمّل غذائي طبيعي بلا إضافات ولا مواد حافظة.","features":["عصر بارد","عبوة زجاجية داكنة 250 مل","بدون إضافات","تاريخ الصلاحية مكتوب على العبوة","جيدة في فترة الزكام"],"img":"https://lh3.googleusercontent.com/d/10QKhar2qWJfj7P6R6JeK_t5xlXEcF0Tw","imgs":["https://lh3.googleusercontent.com/d/10QKhar2qWJfj7P6R6JeK_t5xlXEcF0Tw","https://lh3.googleusercontent.com/d/1vCQN_3wXGlDtTSqZwN7d2vYMbPtB4olp","https://lh3.googleusercontent.com/d/12K6kSDLuRgB4CTUGSl6yhYP1sMq00fOT"],"blocks":[{"t":"img","w":100,"a":"c","v":"https://lh3.googleusercontent.com/d/1G0LYeZanRZSgtjY8__dIIYGV0xDkUNvc","h":0},{"t":"btn","w":100,"a":"c","v":"اطلب الآن","fs":38,"u":"@order"},{"t":"faq","w":50,"a":"r","v":"أسئلة شائعة","k":"card","items":[{"q":"هل الدفع عند الاستلام؟","a":"نعم، تدفع المبلغ للمندوب عند استلام طلبك."},{"q":"كيف تتأكدون من طلبي؟","a":"نتصل بك هاتفيًا لتأكيد الطلب قبل شحنه."},{"q":"هل المنتج طبيعي؟","a":"مية مية"}]},{"t":"faq","w":50,"a":"r","v":"","k":"card","items":[{"q":"هل الدفع عند الاستلام؟","a":"نعم، تدفع المبلغ للمندوب عند استلام طلبك."},{"q":"كيف تتأكدون من طلبي؟","a":"نتصل بك هاتفيًا لتأكيد الطلب قبل شحنه."},{"q":"هل الدفع عند الاستلام؟","a":"نعم، تدفع المبلغ للمندوب عند استلام طلبك."}]},{"t":"box","w":100,"a":"r","k":"info","v":"نتصل بك لتأكيد الطلب","s":"يتصل بك فريقنا لتأكيد طلبك قبل الشحن.","ic":"📞","st":"plain"},{"t":"box","w":100,"a":"r","k":"info","v":"توصيل إلى 58 ولاية","s":"إلى باب منزلك أو إلى مكتب شركة التوصيل.","ic":"🚚","st":"gold"},{"t":"box","w":100,"a":"r","k":"info","v":"الدفع عند الاستلام","s":"لا تدفع شيئًا قبل أن يصلك طلبك.","ic":"💵","st":"green"}],"offer":{"off":true,"tiers":[],"fs":0,"end":""},"i":0},{"id":"sidr","name":"عسل السدر","meta":"عسل طبيعي · 500 غ","price":6500,"old":0,"tag":"","c":"#a9690f","shape":"jar","stock":99999,"visible":true,"desc":"عسل سدر طبيعي من مناحل محلية، يُعبّأ في جرة زجاجية محكمة الإغلاق.","features":["عسل طبيعي","جرة 500 غ","من مناحل محلية"],"img":"","imgs":[],"blocks":[],"offer":{"off":false,"tiers":[{"q":2,"p":10}],"fs":0,"end":""},"i":1},{"id":"olive","name":"زيت زيتون بكر ممتاز","meta":"من معصرة محلية · 1 لتر","price":1800,"old":0,"tag":"","c":"#5d6b1d","shape":"bottle","stock":99999,"visible":true,"desc":"زيت زيتون بكر ممتاز من معصرة محلية، مناسب للطبخ والتتبيل.","features":["بكر ممتاز","من معصرة محلية","عبوة 1 لتر"],"img":"","imgs":[],"blocks":[],"offer":{"off":false,"tiers":[{"q":2,"p":10}],"fs":0,"end":""},"i":2},{"id":"honeynig","name":"عسل بالحبة السوداء","meta":"خلطة جاهزة · 350 غ","price":3200,"old":0,"tag":"","c":"#6b3d12","shape":"jar","stock":99999,"visible":true,"desc":"خلطة جاهزة من العسل الطبيعي والحبة السوداء المطحونة.","features":["خلطة جاهزة","جرة 350 غ","بدون سكر مضاف"],"img":"","imgs":[],"blocks":[],"offer":{"off":false,"tiers":[{"q":2,"p":10}],"fs":0,"end":""},"i":3},{"id":"p1797951255600","name":"ترياق الاسترخاء والراحة","meta":"خلطة أعشاب · 40 غ","price":1600,"old":"","tag":"","c":"#6b3d12","shape":"jar","stock":99999,"visible":true,"desc":"خلطة من عشبتين فقط: الناردين وعشبة القديسين، مقطّعة وجاهزة للنقع. كوب دافئ لدقائق هادئة من يومك.","features":["عشبتان فقط، بلا إضافات","علبة شفافة محكمة 40 غ بشريط أمان","ملعقة صغيرة في 30 سل ماء مغلي، 15 دقيقة","من 12 سنة فما فوق، وممنوعة على الحوامل","إن كنت تتناول دواء فاستشر طبيبك قبل الاستعمال"],"img":"https://lh3.googleusercontent.com/d/1eYogUEaPXiCSH9_RY8zax7eq_GdqcOVm","imgs":["https://lh3.googleusercontent.com/d/1eYogUEaPXiCSH9_RY8zax7eq_GdqcOVm","https://lh3.googleusercontent.com/d/1oVowHFI5igksEbZXe7fFbZG0Gf0EhjZr","https://lh3.googleusercontent.com/d/1IbdFydmOn0stbwf6cgQyhxZmndUbp50w","https://lh3.googleusercontent.com/d/13L_Grm7f9J90ZO_dw6Qy-Dx7SMBvzlbm","https://lh3.googleusercontent.com/d/1NhoWJA-I5DH5A_DFpDkl-Z3wLcGT1Fln","https://lh3.googleusercontent.com/d/1dRn7f6cOHsaETfr0fxz0XPAEFU2sDPMN","https://lh3.googleusercontent.com/d/1SK2mbh_nuB2kb1wiYsUus-m3Gc_7ITGr"],"blocks":[{"t":"h","v":"يوم طويل؟ هذا الكوب لك","a":"c","w":100,"fs":28},{"t":"img","a":"c","w":100,"v":"https://lh3.googleusercontent.com/d/1edRlvEsAjLk6YHW_Rqh4yF10diNMns8L","h":0},{"t":"p","v":"تعود إلى البيت ورأسك ما زال في العمل: مكالمات، وزحام، وأشياء لم تكتمل. ضع المفاتيح جانبا، واغلِ الماء، وامنح نفسك ربع ساعة لا يطلب منك فيها أحد شيئا.","a":"r","w":100,"fs":16},{"t":"h","v":"لماذا ترياق الاسترخاء؟","a":"r","w":100,"fs":28},{"t":"box","k":"info","ic":"🌿","v":"عشبتان فقط","s":"الناردين وعشبة القديسين، بلا إضافات.","st":"green","a":"r","w":100},{"t":"box","k":"info","ic":"⭐","v":"نحو 40 كوبا في العلبة","s":"غرام واحد تقريبا لكل كوب، من علبة 40 غ.","st":"gold","a":"r","w":100},{"t":"box","k":"info","ic":"⏳","v":"جاهز في ربع ساعة","s":"ملعقة صغيرة وماء مغلي، والباقي على الوقت.","st":"green","a":"r","w":100},{"t":"box","k":"info","ic":"📦","v":"علبة محكمة بشريط أمان","s":"تصلك مغلقة، وأنت أول من يفتحها.","st":"gold","a":"r","w":100},{"t":"h","v":"عشبتان يعرفهما الناس منذ قرون","a":"r","w":100,"fs":28},{"t":"img","a":"c","w":100,"v":"https://lh3.googleusercontent.com/d/1nf-ILaI7j1fjNtx0SYaC4kRJJABC4zUB","h":0},{"t":"box","k":"info","ic":"🌿","v":"الناردين (فاليريان)","s":"نبات طيب الرائحة، أزهاره بيضاء إلى وردية. يُستعمل جذره منذ قرون للراحة والاسترخاء.","st":"plain","a":"r","w":100},{"t":"box","k":"info","ic":"💚","v":"عشبة القديسين (العرن المثقوب)","s":"زهور صفراء زاهية موطنها أوروبا، واشتهرت باسم «عشبة السعادة».","st":"plain","a":"r","w":100},{"t":"faq","k":"card","v":"لمن هذا الكوب؟","items":[{"q":"لأصحاب الأيام المزدحمة","a":"عمل أو دراسة أو طريق طويل، وتحتاج إلى كوب هادئ في آخرها."},{"q":"لمن يصعب عليه أن يهدأ","a":"جسمك في البيت، وعقلك ما زال يدور. هذه الدقائق فاصل بينهما."},{"q":"لمن يريد ليلة أهدأ","a":"عادة بسيطة بعد العصر بدل القهوة، تمهّد لمساء مريح."}],"a":"r","w":100},{"t":"h","v":"دقيقة هدوء مع كوبك","a":"r","w":100,"fs":28},{"t":"img","a":"c","w":100,"v":"https://lh3.googleusercontent.com/d/1s-dBm8vLADHXNwuHTKaG4oRFGM_xJ33v","h":0},{"t":"p","v":"بينما تنقع الأعشاب، خذ شهيقا بطيئا من الأنف، ثم أخرج الزفير على مهل. كرّرها دقيقة واحدة وأنت تراقب الماء يتحول إلى لون ذهبي.","a":"r","w":100,"fs":16},{"t":"faq","k":"acc","v":"أسئلة قبل الطلب","items":[{"q":"كيف أحضّره؟","a":"ضع ملعقة صغيرة (نحو 1 غ) في 30 سل من الماء المغلي. غطّه 15 دقيقة، ثم صفّه واشربه دافئا."},{"q":"متى أشربه؟","a":"مرتين في اليوم: صباحا وبعد العصر."},{"q":"هل أشربه قبل القيادة؟","a":"الأفضل لا. قد يسبب الناردين النعاس لدى بعض الناس، فاشربه حين تكون مرتاحا في مكانك."},{"q":"كيف أحفظ العلبة؟","a":"في مكان جاف وبارد بعيد عن الضوء، وأغلقها جيدا بعد كل استعمال."},{"q":"كيف أدفع؟","a":"نتصل بك لتأكيد الطلب، ثم تدفع للمندوب عند الاستلام."}],"a":"r","w":100},{"t":"box","k":"info","ic":"🛡️","v":"اقرأ هذا قبل أن تطلب","s":"المنتج لمن عمره 12 سنة فما فوق، وليس للحوامل.\nإن كان لديك مرض أو تتناول أي دواء فاستشر طبيبك أولا. عشبة القديسين تتداخل مع أدوية كثيرة، منها حبوب منع الحمل ومضادات الاكتئاب ومميعات الدم.","st":"plain","a":"r","w":100},{"t":"box","k":"info","ic":"💵","v":"لا تدفع شيئا الآن","s":"نؤكد طلبك بالهاتف، ثم يصلك إلى باب منزلك أو إلى مكتب شركة التوصيل، وتدفع عند الاستلام.","st":"green","a":"r","w":100},{"t":"h","v":"كوبك الأول ينتظرك","a":"c","w":100,"fs":28},{"t":"btn","v":"اطلب الآن","u":"@order","a":"c","w":100,"fs":18}],"offer":{"off":false,"tiers":[{"q":2,"p":10}],"fs":0,"end":""},"i":4}]};try{window.__catP=fetch(window.__API+'?action=catalog').then(function(r){return r.json()}).catch(function(){return null})}catch(e){}
 </script>
 <script>
 (function(){
@@ -700,7 +705,6 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
 
   function orderFx(btnEl,opt){
     opt=opt||{};ofxPreload();ofxSnd.init(opt.snd);
-    try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')DeviceOrientationEvent.requestPermission().catch(function(){})}catch(e){}
     var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,t0=Date.now(),dead=false;
     var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
     var an=function(el,kf,o){try{return el.animate(kf,o).finished}catch(e){return Promise.resolve()}};
@@ -844,66 +848,52 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
       '<path d="M86 20 C 96 6, 112 6, 118 16 C 122 24, 112 30, 106 24"/><path d="M174 20 C 164 6, 148 6, 142 16 C 138 24, 148 30, 154 24"/>'+
       '<path d="M118 16 C 122 4, 138 4, 142 16"/><path d="M110 26 C 118 36, 142 36, 150 26"/><circle cx="130" cy="20" r="6"/><circle class="d" cx="130" cy="20" r="2.4"/>'+
       '<circle class="d" cx="8" cy="20" r="2.2"/><circle class="d" cx="252" cy="20" r="2.2"/></svg>';
-    /* حلقة البطاقات ثلاثية الأبعاد */
+    /* مروحة البطاقات: الأمامية ثابتة ومقروءة، والباقي مفتوح خلفها كأوراق اللعب */
     function carousel(cards,close){
-      var N=cards.length,step=360/N,cw=Math.min(250,window.innerWidth*.64),R=Math.max(cw*.62,(cw/2)/Math.tan(Math.PI/N)+24);
+      var N=cards.length,cw=Math.min(262,window.innerWidth*.67);
       var scene=h('div','ofx-scene'),ring=h('div','ofx-ring3');scene.appendChild(ring);ov.appendChild(scene);
       scene.style.setProperty('--cw',cw+'px');
       var wraps=cards.map(function(c,i){
-        var w=h('div','ofx-cw'),fl=h('div','ofx-flip'),tl=h('div','ofx-tl'),f=h('div','ofx-face ofx-front'),b=h('div','ofx-face ofx-back'),gl=h('div','ofx-glare');
+        var w=h('div','ofx-cw'),fl=h('div','ofx-flip'),tl=h('div','ofx-tl'),f=h('div','ofx-face ofx-front'),b=h('div','ofx-face ofx-back');
         b.innerHTML=ORN+'<div class="ofx-bk"><b>ترياق</b><span>منتجات طبيعية من الجزائر 🌿</span></div>'+ORN;
-        f.insertAdjacentHTML('beforeend',ORN);f.appendChild(c);f.appendChild(gl);var dm=h('div','ofx-dim'),dm2=h('div','ofx-dim');f.appendChild(dm);b.appendChild(dm2);tl.appendChild(f);tl.appendChild(b);fl.appendChild(tl);w.appendChild(fl);ring.appendChild(w);
-        w.style.transform='rotateY('+(i*step)+'deg) translateZ('+R+'px)';
+        f.insertAdjacentHTML('beforeend',ORN);f.appendChild(c);var dm=h('div','ofx-dim'),dm2=h('div','ofx-dim');f.appendChild(dm);b.appendChild(dm2);tl.appendChild(f);tl.appendChild(b);fl.appendChild(tl);w.appendChild(fl);ring.appendChild(w);
         w.addEventListener('click',function(){if(front()!==i)goTo(i)});
-        return {w:w,fl:fl,tl:tl,f:f,gl:gl,dm:dm,dm2:dm2,rx:0,ry:0,lo:-1,lp:null};
+        return {w:w,fl:fl,tl:tl,f:f,dm:dm,dm2:dm2,lo:-1,lp:null,sig:null};
       });
       var dots=h('div','ofx-dots'),prev=h('button','ofx-nav','›'),next=h('button','ofx-nav','‹');prev.type=next.type='button';
       prev.setAttribute('aria-label','السابق');next.setAttribute('aria-label','التالي');
       var dl=cards.map(function(_,i){var d=h('button','ofx-dot');d.type='button';d.setAttribute('aria-label','بطاقة '+(i+1));d.onclick=function(){goTo(i)};dots.appendChild(d);return d});
       var nav=h('div','ofx-navs');nav.appendChild(next);nav.appendChild(dots);nav.appendChild(prev);ov.appendChild(nav);
-      var fx0=0,fy0=0,lastRS='',rot=0,target=0,vel=0,drag=null,idleT=Date.now(),seen={},alive=true,lastF=-1,introS=Date.now(),introEnd=introS;
-      function norm(a){return((a%360)+360)%360}
-      function front(){return ((Math.round(-rot/step)%N)+N)%N}
-      function goTo(i,manual){var cf=-rot/step,d=i-((cf%N)+N)%N;if(d>N/2)d-=N;if(d<-N/2)d+=N;target=rot-d*step;if(manual!==false)idleT=Date.now()+5000}
+      var cur=0,from=0,target=0,tw=0,drag=null,idleT=Date.now(),seen={},alive=true,lastF=-1,lastC=null,DUR=reduce?1:820;
+      function front(){return ((Math.round(cur)%N)+N)%N}
+      function move(t){from=cur;target=t;tw=Date.now()}
+      function goTo(i,manual){var b=Math.round(target),d=i-((b%N)+N)%N;if(d>N/2)d-=N;if(d<-N/2)d+=N;if(manual!==false)idleT=Date.now()+5000;if(d)move(b+d)}
+      /* مكان كل بطاقة: d = بعدها عن الأمامية. في منتصف الانتقال تفترق البطاقتان ثم تدخل إحداهما خلف الأخرى */
+      var PK=Math.max(.5,N/2-.5);
+      function place(o,d){
+        var a=Math.abs(d),sg=d<0?-1:1,k=a<=PK?a:PK*(N/2-a)/(N/2-PK),sw=a<1?Math.sin(a*Math.PI):0;
+        var sig=d.toFixed(3);if(sig===o.sig)return;o.sig=sig;
+        o.w.style.transform='translate3d('+(sg*(sw*cw*.5+k*9)).toFixed(1)+'px,'+(k*5-sw*10).toFixed(1)+'px,'+(-a*90).toFixed(1)+'px) rotate('+(sg*(k*7.5+sw*3)).toFixed(2)+'deg)';
+        var dv=Math.round(Math.min(.62,a*.5)*50)/50;if(dv!==o.lo){o.lo=dv;o.dm.style.opacity=dv;o.dm2.style.opacity=dv}
+        var pe=a<.5;if(pe!==o.lp){o.lp=pe;o.w.classList.toggle('is-front',pe)}
+      }
       next.onclick=function(){goTo((front()+1)%N)};prev.onclick=function(){goTo((front()-1+N)%N)};
-      scene.addEventListener('pointerdown',function(e){drag={x:e.clientX,r:rot,t:Date.now()};vel=0});
+      scene.addEventListener('pointerdown',function(e){drag={x:e.clientX,r:cur,t:Date.now()}});
       window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);
-      /* الميلان: البطاقة تتبع الماوس، وفي الهاتف تتبع ميلان الجهاز */
-      var tx=0,ty=0,gyro=false,g0=null;
-      function hov(e){if(drag||e.pointerType==='touch')return;tx=Math.max(-1,Math.min(1,(e.clientX/window.innerWidth-.5)*2));ty=Math.max(-1,Math.min(1,(e.clientY/window.innerHeight-.5)*2))}
-      ov.addEventListener('pointermove',hov);
-      function ori(e){if(e.gamma==null||e.beta==null)return;if(!g0)g0={g:e.gamma,b:e.beta};gyro=true;
-        tx=Math.max(-1,Math.min(1,(e.gamma-g0.g)/11));ty=Math.max(-1,Math.min(1,(e.beta-g0.b)/11));
-        /* إعادة المركز ببطء حتى لا يبقى الميلان عالقًا إذا غيّر الزبون وضعية الإمساك */
-        g0.g+=(e.gamma-g0.g)*.0007;g0.b+=(e.beta-g0.b)*.0007}
-      window.addEventListener('deviceorientation',ori);
-      /* آيفون: إن لم يُمنح إذن الحركة عند الطلب نطلبه عند أول لمسة على البطاقات */
-      var askedP=false;function askP(){if(gyro||askedP)return;askedP=true;try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')DeviceOrientationEvent.requestPermission().then(function(r){if(r!=='granted')askedP=false}).catch(function(){askedP=false})}catch(e){}}
-      ov.addEventListener('touchend',askP,{passive:true});ov.addEventListener('click',askP);
-      function mv(e){if(!drag)return;var dx=e.clientX-drag.x;if(Math.abs(dx)>6)drag.m=true;rot=drag.r+dx*.35;target=rot}
-      function up(e){if(!drag)return;var dx=e.clientX-drag.x,dt=Math.max(1,Date.now()-drag.t);var v=dx/dt*.35*180;target=Math.round((rot+v)/step)*step;idleT=Date.now()+5000;drag=null}
+      function mv(e){if(!drag)return;var dx=e.clientX-drag.x;if(Math.abs(dx)>6)drag.m=true;if(drag.m)cur=target=drag.r-Math.max(-1,Math.min(1,dx/(cw*.9)))}
+      function up(e){if(!drag)return;var dx=e.clientX-drag.x,q=Math.abs(dx)/Math.max(1,Date.now()-drag.t)>.35;if(drag.m){var b=Math.round(drag.r);move(Math.abs(dx)>cw*.28||(q&&Math.abs(dx)>24)?b-(dx>0?1:-1):b)}idleT=Date.now()+5000;drag=null}
       function onKey(e){if(e.key==='ArrowLeft')next.onclick();else if(e.key==='ArrowRight')prev.onclick()}document.addEventListener('keydown',onKey);
       /* الدوران الآلي: يتقدم بطاقة كل بضع ثوانٍ، ويتوقف عند لمس الزبون */
       function tick(){
         if(!alive)return;if(!ov.isConnected){stop();return}
         var now=Date.now();
-        if(now<introEnd){var ik=Math.min(1,(now-introS)/(introEnd-introS)),ek=1-Math.pow(1-ik,4);rot=-300*(1-ek);target=0;
-          scene.style.transform='translate('+(fx0*(1-ek)).toFixed(1)+'px,'+(fy0*(1-ek)).toFixed(1)+'px) scale('+(.06+.94*ek).toFixed(4)+')';scene.style.opacity=Math.min(1,ik*3).toFixed(3);idleT=now}
-        else{if(scene.style.transform){scene.style.transform='';scene.style.opacity=''}
         if(!drag&&now>idleT+4000){goTo((front()+1)%N,false);idleT=now}
-        if(!drag){rot+=(target-rot)*.085;if(Math.abs(target-rot)<.02)rot=target}}
-        var rs='translateZ('+(-R)+'px) rotateY('+rot.toFixed(2)+'deg)';if(rs!==lastRS){lastRS=rs;ring.style.transform=rs}
+        if(!drag&&cur!==target){var q=Math.min(1,(now-tw)/DUR),e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;cur=q>=1?target:from+(target-from)*e}
         var fi=front();
-        wraps.forEach(function(o,i){
-          var a=norm(i*step+rot),c=Math.cos(a*Math.PI/180),isF=i===fi;
-          var dv=c>.9?0:Math.round((1-Math.max(0,(c+1)/2))*.72*50)/50;if(dv!==o.lo){o.lo=dv;o.dm.style.opacity=dv;o.dm2.style.opacity=dv}var pe=c>.9;if(pe!==o.lp){o.lp=pe;o.w.classList.toggle('is-front',isF&&pe)}else if(pe)o.w.classList.toggle('is-front',isF);
-          var k2=isF&&c>.9?1:.35,try_=(drag&&drag.m)?0:tx*26*k2,trx=(drag&&drag.m)?0:-ty*20*k2;
-          o.ry+=(try_-o.ry)*.14;o.rx+=(trx-o.rx)*.14;
-          if(Math.abs(o.ry)>.01||Math.abs(o.rx)>.01){o.tl.style.transform='rotateY('+o.ry.toFixed(2)+'deg) rotateX('+o.rx.toFixed(2)+'deg) scale('+(1+Math.min(.05,(Math.abs(o.ry)+Math.abs(o.rx))/500)).toFixed(3)+')';
-            o.gl.style.setProperty('--gx',(50+o.ry*2.6).toFixed(1)+'%');o.gl.style.setProperty('--gy',(50-o.rx*3).toFixed(1)+'%');o.gl.style.opacity=Math.min(.9,(Math.abs(o.ry)+Math.abs(o.rx))/14).toFixed(2)}
-        });
+        /* وهي ساكنة لا نعيد رسم شيء: القراءة ثابتة تماما */
+        if(cur!==lastC){lastC=cur;wraps.forEach(function(o,i){var d=((i-cur)%N+N)%N;if(d>N/2)d-=N;place(o,d)})}
         dl.forEach(function(d,i){d.classList.toggle('on',i===fi)});
-        if(fi!==lastF){if(lastF>=0&&now>introEnd){ofxSnd.play('whoosh',.6);sparkle()}lastF=fi;if(!seen[fi]){seen[fi]=1;reveal(wraps[fi].f)}}
+        if(fi!==lastF){if(lastF>=0){ofxSnd.play('whoosh',.6);sparkle()}lastF=fi;if(!seen[fi]){seen[fi]=1;reveal(wraps[fi].f)}}
         requestAnimationFrame(tick);
       }
       /* رذاذ ضوئي خفيف حول البطاقة الأمامية مع كل انتقال */
@@ -923,14 +913,13 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
         var ws=[];f.querySelectorAll('.ofx-rv').forEach(function(e){ws=ws.concat(words(e))});
         ws.forEach(function(w,k){an(w,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:460,delay:250+k*55,easing:'cubic-bezier(.2,.8,.3,1)',fill:'both'})});
       }
-      function stop(){alive=false;window.removeEventListener('deviceorientation',ori);window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);document.removeEventListener('keydown',onKey)}
+      function stop(){alive=false;window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);document.removeEventListener('keydown',onKey)}
       /* الخروج من الزهرة: الحلقة تبدأ صغيرة عند الزهرة وتدور بسرعة ثم تستقر، وكل بطاقة تنقلب إلى وجهها */
       scene.style.visibility='hidden';nav.style.visibility='hidden';
       function start(){
       wraps.forEach(function(o){o.w.style.visibility='hidden'});
       scene.style.visibility='';
-      fx0=0;fy0=0;
-      var now0=Date.now();introS=introEnd=now0;rot=0;target=0;
+      var now0=Date.now();cur=target=0;lastC=null;
       if(!reduce){
         /* البطاقات تخرج من الزهرة واحدة تلو الأخرى: الأمامية أولًا ثم جاراتها */
         var ord=[0],GAP=420;for(var a=1;ord.length<N;a++){ord.push(a%N);if(ord.length<N)ord.push((N-a)%N)}
