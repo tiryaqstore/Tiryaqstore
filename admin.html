@@ -678,6 +678,7 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
   var SECS=[
     ['home','الرئيسية','نظرة سريعة على نشاط المتجر',adminHome],
     ['orders','الطلبات','تابع الطلبات وأكّدها وأرسلها إلى شركة التوصيل',adminOrders],
+    ['visitors','الزوار','عنوان IP لكل من دخل المتجر، محفوظ 30 يوما',adminVisitors],
     ['products','المنتجات','الأسعار وإظهار المنتجات وإخفاؤها',adminProducts],
     ['storeedit','تعديل المتجر','نصوص وألوان وأحجام وعناصر واجهة المتجر بدون كود',adminStoreEdit],
     ['delivery','شركة التوصيل','الربط وأسعار التوصيل والتوصيل المجاني',adminDelivery],
@@ -879,6 +880,7 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
     d.appendChild(h('div',null,p.name+' × '+o.qty+' · '+fmt(o.total)));
     d.appendChild(h('div','note','السعر '+fmt(o.sub)+(o.disc?' · الخصم −'+fmt(o.disc):'')+' · التوصيل '+(o.fee===0?'مجاني':fmt(o.fee||0))));
     if(o.trk)d.appendChild(h('div','trk',o.carrier+' · '+o.trk));
+    if(o.ip){var ii=String(o.ipInfo||'').split('|'),il=h('div','note');il.appendChild(h('bdi','mono',o.ip));il.appendChild(document.createTextNode(' · '+ipPlace(ii[0],ii[1])));if(ii[0]&&ii[0]!=='DZ')l.appendChild(h('span','chip warn','خارج الجزائر'));d.appendChild(il)}
     var note=inp('n-'+o.id.replace('#',''),'text',o.note||'','ملاحظة على الطلب');note.setAttribute('aria-label','ملاحظة على الطلب '+o.id);note.addEventListener('input',function(){o.note=note.value;if(hayC)hayC.delete(o);save();noteSync(o)});d.appendChild(note);
     var a=h('div','acts'),holder=h('div');
     if(o.status==='p'){a.appendChild(btn('تأكيد الطلب','btn sm',function(){setStatus(o,'c')}));a.appendChild(btn('إلغاء','btn ghost sm',function(){setStatus(o,'x')}))}
@@ -888,6 +890,48 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
     var tel=h('a','btn ghost sm','اتصال');tel.href='tel:'+digits(o.phone);a.appendChild(tel);
     var wa=h('a','btn ghost sm','واتساب');wa.href=waUrl(o.phone,waMsg(o));wa.target='_blank';wa.rel='noopener';a.appendChild(wa);
     d.appendChild(a);d.appendChild(holder);return d;
+  }
+
+  /* ---- visitors ---- */
+  var ipNames=null;try{ipNames=new Intl.DisplayNames(['ar'],{type:'region'})}catch(e){}
+  function ipPlace(cc,city){var n='';try{n=cc&&ipNames?ipNames.of(cc):cc}catch(e){n=cc}return [n||'دولة غير معروفة',city].filter(Boolean).join('، ')}
+  function ipDevice(ua){ua=String(ua||'');if(/bot|crawl|spider|facebookexternalhit|curl|python|headless/i.test(ua))return 'برنامج آلي';return /iPhone|iPad/.test(ua)?'آيفون':/Android/.test(ua)?'أندرويد':/Windows/.test(ua)?'حاسوب ويندوز':/Mac OS/.test(ua)?'حاسوب ماك':/Linux/.test(ua)?'لينكس':'جهاز غير معروف'}
+  function ipPage(p){p=String(p||'');if(p.indexOf('product:')===0){var x=prodById(p.slice(8));return x?x.name:'منتج'}return p==='store'?'صفحة المنتجات':'الرئيسية'}
+  function ipTime(t){return new Date(t).toLocaleString('ar-u-nu-latn',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
+  var visSt={days:1,q:''};
+  function adminVisitors(w){
+    var bar=panel(''),row=h('div','acts'),sel=h('select'),q=inp('vis-q','search',visSt.q,'ابحث: IP أو مدينة أو رقم طلب'),st=h('p','note'),list=h('div'),rows=[],turn=0;
+    [[1,'آخر 24 ساعة'],[7,'آخر 7 أيام'],[30,'آخر 30 يوما']].forEach(function(o){var e=h('option',null,o[1]);e.value=o[0];sel.appendChild(e)});
+    sel.value=visSt.days;sel.setAttribute('aria-label','المدة');q.setAttribute('aria-label','بحث في الزوار');list.style.cssText='display:grid;gap:10px';
+    row.appendChild(sel);row.appendChild(btn('تحديث','btn ghost sm',load));bar.appendChild(row);bar.appendChild(q);
+    bar.appendChild(h('p','note','المكان تقريبي. وفي شبكات الهاتف قد يشترك زبائن كثيرون في IP واحد، فلا تعتمد عليه وحده لرفض طلب.'));
+    bar.appendChild(st);w.appendChild(bar);w.appendChild(list);
+    function draw(){
+      list.innerHTML='';var by={},t=nrm(q.value),ids={};
+      S.orders.forEach(function(o){if(o.ip)(ids[o.ip]=ids[o.ip]||[]).push(o.id)});
+      rows.forEach(function(r){var g=by[r.ip];if(!g)by[r.ip]=g={r:r,hits:0,first:r.first};g.hits+=r.hits;g.first=Math.min(g.first,r.first)});
+      var all=Object.keys(by).map(function(k){return by[k]}).sort(function(a,b){return b.r.last-a.r.last});
+      var arr=all.filter(function(g){return !t||nrm([g.r.ip,ipPlace(g.r.country,g.r.city),g.r.org,(ids[g.r.ip]||[]).join(' ')].join(' ')).indexOf(t)>-1});
+      st.textContent=all.length+' عنوان IP'+(arr.length!==all.length?'، يطابق البحث '+arr.length:'')+(rows.length>=1000?' (أحدث 1000 سجل)':'');
+      if(!arr.length)list.appendChild(h('p','note',all.length?'لا نتيجة لهذا البحث.':'لا زوار في هذه المدة.'));
+      arr.slice(0,200).forEach(function(g){
+        var r=g.r,d=h('div','ap ord2'),t2=h('div','t2'),l=h('div','l'),os=ids[r.ip]||[];
+        l.appendChild(h('bdi','mono',r.ip));if(r.country&&r.country!=='DZ')l.appendChild(h('span','chip warn','خارج الجزائر'));
+        if(os.length)l.appendChild(h('span','pill2 c','طلب '+os.slice(0,5).join('، ')));
+        t2.appendChild(l);t2.appendChild(h('span','mono',ipTime(r.last)));d.appendChild(t2);
+        d.appendChild(h('div',null,ipPlace(r.country,r.city)+(r.org?' · '+r.org:'')));
+        d.appendChild(h('div','note',ipDevice(r.ua)+' · آخر صفحة: '+ipPage(r.page)+' · '+g.hits+' مشاهدة'+(r.ref?' · جاء من '+r.ref:'')));
+        list.appendChild(d);
+      });
+    }
+    function load(){
+      var me=++turn;st.textContent='جارٍ التحميل…';
+      api('visitors',{days:+sel.value}).then(function(r){
+        if(me!==turn)return;if(!r||!r.ok){rows=[];list.innerHTML='';st.textContent=(r&&(r.msg||r.error))||'تعذّر التحميل';return}
+        rows=r.rows||[];draw();
+      }).catch(function(){if(me===turn)st.textContent='تعذّر الاتصال بالخادم'});
+    }
+    sel.addEventListener('change',function(){visSt.days=+sel.value;load()});q.addEventListener('input',function(){visSt.q=q.value;if(rows.length)draw()});load();
   }
 
   /* ---- products ---- */
@@ -1861,7 +1905,7 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
   /* ================= ROUTER (admin only) ================= */
   function route(){
     var x=(location.hash||'').replace('#','');if(x==='admin'||!x)x='admin-home';
-    var m=/^admin-(home|orders|products|storeedit|delivery|pixel|telegram|editor|settings)$/.exec(x);
+    var m=/^admin-(home|orders|visitors|products|storeedit|delivery|pixel|telegram|editor|settings)$/.exec(x);
     adminCur=m?m[1]:'home';if(ROLE==='employee'&&EMP_SECS.indexOf(adminCur)<0)adminCur='home';bg.area='admin';
     document.body.setAttribute('data-area','admin');
     $('adm-gate').hidden=authed||restoring;$('adm-shell').hidden=!(authed||restoring);

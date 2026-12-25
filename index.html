@@ -696,6 +696,13 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
       pixel:{id:'',test:'',events:{PageView:true,ViewContent:true,InitiateCheckout:true,Purchase:true}},
       tg:{chat:''},orders:[],seq:1000,logs:[],tgLog:[]};
   }
+  /* سجل الزوار: يعيد الخادم ختما موقعا فيه IP الزائر، ويرافق الختم الطلب. إن تعذر لا يتأثر المتجر ولا الطلب */
+  var IP_API='https://tiryaq-visitors.tirya9store.workers.dev',ipTok='',ipSeen={};
+  function ipPing(page){
+    if(!IP_API||editing||ipSeen[page])return;ipSeen[page]=1;
+    var ref='';try{ref=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
+    try{fetch(IP_API+'/v',{method:'POST',keepalive:true,credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({p:page,r:ref})}).then(function(x){return x.json()}).then(function(x){if(x&&x.t)ipTok=x.t}).catch(function(){})}catch(e){}
+  }
   var S=defaults();
   if(LIVE){S.products=[];S.orders=[];S.logs=[];S.tgLog=[]}
   function api(action,data,key){return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:action,key:key===undefined?(typeof KEYV==='string'?KEYV:''):key,data:data||{}})}).then(function(r){return r.json()})}
@@ -1377,7 +1384,7 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
     box.innerHTML='';
     var b=h('b',null,S.settings.storeName);box.appendChild(b);
     var l1=h('div','blk');l1.appendChild(h('span',null,'منتجاتنا مكمّلات غذائية طبيعية وليست أدوية، ولا تغني عن استشارة الطبيب.'));l1.firstChild.setAttribute('data-edit','foot-1-t');markBlock(l1,'foot-1');
-    
+    if(IP_API)l1.appendChild(h('span',null,' نسجّل عنوان IP لمدة 30 يوما لحماية الطلبات من التلاعب.'));
     box.appendChild(l1);
   }
   function renderStore(){
@@ -1621,7 +1628,7 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
       /* معرّف واحد لكل نموذج: إعادة المحاولة بعد انقطاع الشبكة لا تُنشئ طلبًا مكررًا (الخادم يتعرف عليه) */
       if(!cur.eid)cur.eid='lead_'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
       var eid=cur.eid,tk=trk(),oq=cur.qty,ctl=window.AbortController?new AbortController():null,tmr=setTimeout(function(){if(ctl)ctl.abort()},20000);
-      fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},signal:ctl?ctl.signal:undefined,body:JSON.stringify({action:'order',key:'',data:{name:name,phone:phone,wil:w,commune:com,ship:ship,addr:$('f-addr').value.trim(),pid:p.id,qty:cur.qty,exp:c.total,hp:($('f-fax')||{}).value||'',ft:Date.now()-t0,eid:eid,fbp:tk.fbp,fbc:tk.fbc,ua:tk.ua,url:tk.url}})}).then(function(r){return r.json()}).then(function(r){
+      fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},signal:ctl?ctl.signal:undefined,body:JSON.stringify({action:'order',key:'',data:{name:name,phone:phone,wil:w,commune:com,ship:ship,addr:$('f-addr').value.trim(),pid:p.id,qty:cur.qty,exp:c.total,hp:($('f-fax')||{}).value||'',ft:Date.now()-t0,eid:eid,fbp:tk.fbp,fbc:tk.fbc,ua:tk.ua,url:tk.url,ipt:ipTok}})}).then(function(r){return r.json()}).then(function(r){
         clearTimeout(tmr);sb.disabled=false;sb.textContent=sl;
         if(r&&r.code==='price_changed'){if(fx)fx.cancel();refreshCatalogKeepForm(p.id,'تغيّر السعر قبل إرسال طلبك، وحدّثنا المجموع الآن إلى '+fmt(r.total)+'. راجعه ثم اضغط «تأكيد الطلب» مرة أخرى.');return}
         if(!r||!r.ok){if(fx)fx.fail();formErr((r&&r.error)||'تعذّر إرسال الطلب، حاول مرة أخرى');return}
@@ -2256,6 +2263,7 @@ function dlFee(dl,wil,ship,qty,net,fs){var base=dlBase(dl,wil,ship);if(!base)ret
     document.body.setAttribute('data-area','shop');
     bg.active=true;bg.view=r.view;bg.focus=r.view==='home'?0:1;
     document.body.setAttribute('data-view',r.view);
+    ipPing(r.view==='product'&&S.products[r.i]?'product:'+S.products[r.i].id:r.view);
     var vp=$('v-product');if(r.view==='product'&&vp.classList.contains('on')){vp.classList.remove('on');void vp.offsetWidth}
     if(r.view==='store'&&!bk)thSeen={};
     if(r.view==='store'){var gk=JSON.stringify([S.products,S.content,S.settings]);if(!bk||gk!==rtGrid||!$('grid').children.length)renderStore();rtGrid=gk}
